@@ -261,11 +261,16 @@ body::before,body.stuck::before{display:none}
   .m-eyes{animation:mblink 4s infinite!important}
 }
 .apanel{bottom:calc(env(safe-area-inset-bottom,0px) + 112px)}
+
+a.org{color:#fff;text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+a.org:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.6)}
+a.org:active{transform:scale(.97)}
+a.org:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
-  <span class="org"><span id="orgIcon" class="org-ic"></span> ICMR-NIHR, Bhubaneswar</span>
+  <a class="org" href="https://www.rmrcbbsr.gov.in/" target="_blank" rel="noopener noreferrer" aria-label="Open the ICMR-NIHR Bhubaneswar website"><span id="orgIcon" class="org-ic"></span> ICMR-NIHR, Bhubaneswar</a>
   <h1>2027 Public Health Calendar</h1>
   <p>WHO observances, MoHFW and Ayushman Bharat health days, and Central Govt holidays, all in one place.</p>
 </div></header>
