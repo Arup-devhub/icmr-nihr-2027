@@ -248,6 +248,19 @@ body::before,body.stuck::before{display:none}
 @keyframes mfloat{0%,100%{transform:translateY(0) rotate(-2.5deg)}50%{transform:translateY(-12px) rotate(2.5deg)}}
 @keyframes mshadow{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.6);opacity:.45}}
 .apanel{bottom:calc(env(safe-area-inset-bottom,0px) + 100px)}
+
+/* Bigger float; mascot animates even when the device has "reduce motion" on (the page's global rule was switching it off) */
+@keyframes mfloat{0%,100%{transform:translate(0,0) rotate(-4deg)}25%{transform:translate(4px,-11px) rotate(0)}50%{transform:translate(0,-22px) rotate(4deg)}75%{transform:translate(-4px,-11px) rotate(0)}}
+@keyframes mshadow{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.45);opacity:.35}}
+.afab #chatIcon{animation:mfloat 2.8s ease-in-out infinite}
+.afab::after{animation:mshadow 2.8s ease-in-out infinite;bottom:-12px}
+@media (prefers-reduced-motion:reduce){
+  .afab #chatIcon{animation:mfloat 2.8s ease-in-out infinite!important}
+  .afab::after{animation:mshadow 2.8s ease-in-out infinite!important}
+  .m-arm{animation:mwave 2.6s ease-in-out infinite!important}
+  .m-eyes{animation:mblink 4s infinite!important}
+}
+.apanel{bottom:calc(env(safe-area-inset-bottom,0px) + 112px)}
 </style>
 </head>
 <body>
