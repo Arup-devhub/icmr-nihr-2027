@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2027 Public Health Calendar · ICMR-NIHR Bhubaneswar</title>
-<meta name="claude:search" content="A mobile-friendly 2027 public health calendar for India. Browse each month’s WHO days, MoHFW and Ayushman Bharat health days, government holidays and awareness weeks, with a mini calendar and a daily wellness tip. Also called a health observance calendar.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@700;800;900&display=swap">
+<meta name="claude:search" content="A mobile-friendly 2027 public health calendar for India. Browse each month’s WHO days, MoHFW and Ayushman Bharat health days, government holidays and awareness weeks, with a mini calendar and a daily wellness tip. Also called a health observance calendar. Available in English, Hindi and Odia.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@700;800;900&family=Noto+Sans+Devanagari:wght@500;700;800&family=Noto+Sans+Oriya:wght@500;700;800&display=swap">
 <style>
 :root{
   --bg:#F4F7FB;--card:#fff;--ink:#14202E;--muted:#5C6B7A;--line:#E3E9F0;--soft:#F0F4F9;
@@ -279,13 +279,51 @@ a.org,.org{background:rgba(6,24,30,.35);border-color:rgba(255,255,255,.45)}
 .hero h1{font-size:min(6.2vw,50px);color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.65),0 6px 24px rgba(0,0,0,.6)}
 .hero p{font-size:16px;font-weight:700;line-height:1.55;opacity:1;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8),0 3px 14px rgba(0,0,0,.65)}
 a.org,.org{background:rgba(4,18,24,.72);border:1.5px solid rgba(255,255,255,.7);color:#fff;font-size:13px}
+
+/* Simple Edition categories (colour key from the calendar document) */
+:root{--gl:#0B84D8;--in:#9D174D;--na:#12A150}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gl:#4DB3FF;--in:#E8648F;--na:#34D17F}}
+:root[data-theme="dark"]{--gl:#4DB3FF;--in:#E8648F;--na:#34D17F}
+.d.has.gl{background:linear-gradient(135deg,#5CC0FF,#0B6CB5);box-shadow:0 5px 12px color-mix(in srgb,var(--gl) 40%,transparent)}
+.d.has.in{background:linear-gradient(135deg,#D9588A,#7A1040);box-shadow:0 5px 12px color-mix(in srgb,var(--in) 40%,transparent)}
+.d.has.na{background:linear-gradient(135deg,#3DDC8E,#0B8A45);box-shadow:0 5px 12px color-mix(in srgb,var(--na) 40%,transparent)}
+.more{margin-top:6px;font-size:12.5px;line-height:1.45}
+.more summary{cursor:pointer;font-weight:800;color:var(--c);list-style:none;display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"+";font-weight:900}
+.more[open] summary::after{content:"–"}
+.more p{margin:6px 0 0;color:var(--ink)}
+
+/* Language: popup, switcher button, script-friendly fonts */
+html[lang="hi"]{--display:"Outfit","Noto Sans Devanagari",system-ui,sans-serif}
+html[lang="or"]{--display:"Outfit","Noto Sans Oriya",system-ui,sans-serif}
+html[lang="hi"] body,html[lang="hi"] button,html[lang="hi"] input{font-family:"Plus Jakarta Sans","Noto Sans Devanagari",system-ui,sans-serif}
+html[lang="or"] body,html[lang="or"] button,html[lang="or"] input{font-family:"Plus Jakarta Sans","Noto Sans Oriya",system-ui,sans-serif}
+html[lang="hi"] *,html[lang="or"] *{letter-spacing:0!important}
+html[lang="hi"] .hero h1,html[lang="or"] .hero h1{white-space:normal;font-size:min(7.4vw,44px);line-height:1.25}
+html[lang="hi"] body,html[lang="or"] body{line-height:1.65}
+.lbtn{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(max(12px,env(safe-area-inset-right,0px)) + 52px);z-index:40;height:44px;display:flex;align-items:center;gap:6px;padding:0 14px;border-radius:99px;color:#fff;font-weight:800;font-size:13px;background:rgba(4,18,24,.72);border:1.5px solid rgba(255,255,255,.7)}
+.lbtn:active{transform:scale(.95)}
+.lm{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(6,18,30,.66);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.lm[hidden]{display:none}
+.lbox{width:min(420px,100%);max-height:100%;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:26px;box-shadow:0 24px 70px rgba(0,0,0,.4);padding:26px 20px 20px;text-align:center;animation:in .35s ease both}
+.lmi{width:54px;height:54px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,#0E7C7B,#2F6FEB)}
+.lmi .svg-ic{width:28px;height:28px}
+.lbox h2{font-family:var(--display);font-size:19px;font-weight:900;line-height:1.45}
+.lbox h2 span{display:block}
+.lopt{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:10px;padding:14px 18px;border-radius:16px;border:1.5px solid var(--line);background:var(--soft);text-align:left;transition:border-color .2s,transform .15s,background .2s}
+.lopt:first-of-type{margin-top:18px}
+.lopt:hover,.lopt.cur{border-color:var(--mohfw);background:color-mix(in srgb,var(--mohfw) 10%,var(--card))}
+.lopt:active{transform:scale(.98)}
+.lopt b{font-size:20px;font-weight:800}
+.lopt span{font-size:12px;color:var(--muted);font-weight:700}
 </style>
 </head>
 <body>
 <header class="hero"><div class="wrap">
-  <a class="org" href="https://www.rmrcbbsr.gov.in/" target="_blank" rel="noopener noreferrer" aria-label="Open the ICMR-NIHR Bhubaneswar website"><span id="orgIcon" class="org-ic"></span> ICMR-NIHR, Bhubaneswar</a>
-  <h1>2027 Public Health Calendar</h1>
-  <p>WHO observances, MoHFW and Ayushman Bharat health days, and Central Govt holidays, all in one place.</p>
+  <a class="org" href="https://www.rmrcbbsr.gov.in/" target="_blank" rel="noopener noreferrer" aria-label="Open the ICMR-NIHR Bhubaneswar website"><span id="orgIcon" class="org-ic"></span> <span data-i="org">ICMR-NIHR, Bhubaneswar</span></a>
+  <h1 data-i="h1">2027 Public Health Calendar</h1>
+  <p data-i="hp">WHO observances, MoHFW and Ayushman Bharat health days, and Central Govt holidays, all in one place.</p>
 </div></header>
 
 <nav class="nav" aria-label="Months"><div class="nav-in" id="pills"></div></nav>
@@ -295,27 +333,90 @@ a.org,.org{background:rgba(4,18,24,.72);border:1.5px solid rgba(255,255,255,.7);
   <div id="content"></div>
 
   <section class="reuse">
-    <h2>Beyond 2027: a second life</h2>
-    <p>On January 1, 2028, unlock the reversible tab, remove the cross-divider, and flip your calendar inside-out to reveal the botanical print.</p>
+    <h2 data-i="r_h">Beyond 2027: a second life</h2>
+    <p data-i="r_p">On January 1, 2028, unlock the reversible tab, remove the cross-divider, and flip your calendar inside-out to reveal the botanical print.</p>
     <div class="rg">
-      <div class="ri"><b><span class="reuse-ic" data-icon="flower"></span> Flower pot sleeve</b><span>Fits a 9 cm nursery pot or succulent jar with no water damage.</span></div>
-      <div class="ri"><b><span class="reuse-ic" data-icon="pill"></span> Medicine caddy</b><span>Organize vitamins, thermometers and ORS packets.</span></div>
-      <div class="ri"><b><span class="reuse-ic" data-icon="sun"></span> LED desk lantern</b><span>Punch out the tracker dots and add a battery LED tea light.</span></div>
-      <div class="ri"><b><span class="reuse-ic" data-icon="leaf"></span> Seed-paper base</b><span>Plant the biodegradable base to grow Tulsi or Marigold.</span></div>
+      <div class="ri"><b><span class="reuse-ic" data-icon="flower"></span> <span data-i="r1t">Flower pot sleeve</span></b><span data-i="r1d">Fits a 9 cm nursery pot or succulent jar with no water damage.</span></div>
+      <div class="ri"><b><span class="reuse-ic" data-icon="pill"></span> <span data-i="r2t">Medicine caddy</span></b><span data-i="r2d">Organize vitamins, thermometers and ORS packets.</span></div>
+      <div class="ri"><b><span class="reuse-ic" data-icon="sun"></span> <span data-i="r3t">LED desk lantern</span></b><span data-i="r3d">Punch out the tracker dots and add a battery LED tea light.</span></div>
+      <div class="ri"><b><span class="reuse-ic" data-icon="leaf"></span> <span data-i="r4t">Seed-paper base</span></b><span data-i="r4d">Plant the biodegradable base to grow Tulsi or Marigold.</span></div>
     </div>
   </section>
-  <footer>ICMR–National Institute of Health Research, Bhubaneswar · Public Health, Our Shared Responsibility</footer>
+  <footer data-i="foot">ICMR–National Institute of Health Research, Bhubaneswar · Public Health, Our Shared Responsibility</footer>
 </main>
 <button class="tbtn" id="tbtn" type="button" aria-label="Switch between day and night mode"><span class="ti" id="ti"></span><span id="tl">Day</span></button>
+<button class="lbtn" id="lbtn" type="button" aria-label="Language / भाषा / ଭାଷା"><span id="lic"></span><span id="lcur">EN</span></button>
+<div class="lm" id="lm" role="dialog" aria-modal="true" aria-labelledby="lmt" hidden>
+  <div class="lbox"><div class="lmi" id="lmi"></div>
+    <h2 id="lmt"><span>Choose your language</span><span>अपनी भाषा चुनें</span><span>ଆପଣଙ୍କ ଭାଷା ବାଛନ୍ତୁ</span></h2>
+    <button class="lopt" type="button" data-l="or"><b>ଓଡ଼ିଆ</b><span>Odia</span></button>
+    <button class="lopt" type="button" data-l="en"><b>English</b><span>English</span></button>
+    <button class="lopt" type="button" data-l="hi"><b>हिन्दी</b><span>Hindi</span></button>
+  </div>
+</div>
 
 <button class="afab" id="afab" type="button" aria-expanded="false" aria-controls="apanel" aria-label="Chat with Subhra"><span id="chatIcon"></span></button>
 <section class="apanel" id="apanel" aria-label="Subhra, calendar assistant" hidden>
-  <div class="ah"><div class="ah-who"><span class="ah-av" id="ahMascot"></span><div><b>Subhra</b><small>Your 2027 calendar buddy · answers only from this calendar</small></div></div><button id="aclose" type="button" aria-label="Close assistant">✕</button></div>
+  <div class="ah"><div class="ah-who"><span class="ah-av" id="ahMascot"></span><div><b>Subhra</b><small data-i="asub">Your 2027 calendar buddy · answers only from this calendar</small></div></div><button id="aclose" type="button" aria-label="Close assistant">✕</button></div>
   <div class="alog" id="alog" aria-live="polite"></div>
   <div class="asug" id="asug"></div>
   <div class="ain"><input id="aq" type="text" placeholder="Ask about a date or event…" autocomplete="off" maxlength="120" aria-label="Your question"><button id="asend" type="button" aria-label="Send">➤</button></div>
 </section>
 <script>
+const I18N={
+en:{h1:"2027 Public Health Calendar",hp:"WHO observances, MoHFW and Ayushman Bharat health days, and Central Govt holidays, all in one place.",org:"ICMR-NIHR, Bhubaneswar",
+r_h:"Beyond 2027: a second life",r_p:"On January 1, 2028, unlock the reversible tab, remove the cross-divider, and flip your calendar inside-out to reveal the botanical print.",
+r1t:"Flower pot sleeve",r1d:"Fits a 9 cm nursery pot or succulent jar with no water damage.",r2t:"Medicine caddy",r2d:"Organize vitamins, thermometers and ORS packets.",
+r3t:"LED desk lantern",r3d:"Punch out the tracker dots and add a battery LED tea light.",r4t:"Seed-paper base",r4d:"Plant the biodegradable base to grow Tulsi or Marigold.",
+foot:"ICMR–National Institute of Health Research, Bhubaneswar · Public Health, Our Shared Responsibility",
+asub:"Your 2027 calendar buddy · answers only from this calendar",ph:"Ask about a date or event…",greet:"Hello, I am Subhra, how can I help you today?",open:"Open {m} in calendar",
+today:"Today",tmrw:"Tomorrow",inN:"in {n} days",done:"Done",week:"WEEK",more:"Health tip &amp; what you can do",tip:"Health tip:",doit:"What you can do:",
+active:"Active awareness campaign",empty:"Nothing to show. Turn a filter back on above.",face:"Face",focus:"This month’s daily tracker focus",
+dow:["S","M","T","W","T","F","S"],sg0:"Next event",sg1:"Holidays in October",sg2:"When is World Heart Day?",sg3:"Health tip for June",sg4:"How many WHO days?",
+c_govt:"Holiday",c_who:"WHO day",c_mohfw:"MoHFW / AAM",c_week:"Campaign",c_gl:"Global day",c_in:"International day",c_na:"National day"},
+hi:{h1:"2027 सार्वजनिक स्वास्थ्य कैलेंडर",hp:"WHO दिवस, स्वास्थ्य मंत्रालय और आयुष्मान भारत के स्वास्थ्य दिवस तथा केंद्र सरकार की छुट्टियाँ, सब एक जगह।",org:"ICMR-NIHR, भुवनेश्वर",
+r_h:"2027 के बाद: एक नया जीवन",r_p:"1 जनवरी 2028 को उलटने वाला टैब खोलें, क्रॉस-डिवाइडर हटाएँ और कैलेंडर को अंदर से बाहर पलटकर वनस्पति प्रिंट देखें।",
+r1t:"फूलदान का कवर",r1d:"9 सेमी के गमले या सक्यूलेंट जार में फिट, पानी से कोई नुकसान नहीं।",r2t:"दवा का डिब्बा",r2d:"विटामिन, थर्मामीटर और ORS के पैकेट सलीके से रखें।",
+r3t:"LED डेस्क लालटेन",r3d:"ट्रैकर के डॉट्स पंच करें और बैटरी वाली LED टी-लाइट लगाएँ।",r4t:"बीज-कागज़ का आधार",r4d:"गलने वाला आधार रोपें और तुलसी या गेंदा उगाएँ।",
+foot:"ICMR–राष्ट्रीय स्वास्थ्य अनुसंधान संस्थान, भुवनेश्वर · सार्वजनिक स्वास्थ्य, हमारी साझा ज़िम्मेदारी",
+asub:"आपका 2027 कैलेंडर साथी · उत्तर केवल इसी कैलेंडर से",ph:"तारीख़ या कार्यक्रम के बारे में पूछें…",greet:"नमस्ते, मैं सुभ्रा हूँ। आज मैं आपकी क्या मदद कर सकती हूँ? (कृपया अपना प्रश्न अंग्रेज़ी में पूछें।)",open:"कैलेंडर में {m} खोलें",
+today:"आज",tmrw:"कल",inN:"{n} दिन में",done:"पूरा",week:"सप्ताह",more:"स्वास्थ्य सुझाव और आप क्या कर सकते हैं",tip:"स्वास्थ्य सुझाव:",doit:"आप क्या कर सकते हैं:",
+active:"सक्रिय जागरूकता अभियान",empty:"दिखाने के लिए कुछ नहीं। ऊपर कोई फ़िल्टर फिर से चालू करें।",face:"पृष्ठ",focus:"इस महीने के दैनिक ट्रैकर का फोकस",
+dow:["र","सो","मं","बु","गु","शु","श"],sg0:"अगला कार्यक्रम",sg1:"अक्टूबर की छुट्टियाँ",sg2:"विश्व हृदय दिवस कब है?",sg3:"जून का स्वास्थ्य सुझाव",sg4:"WHO के कितने दिवस?",
+c_govt:"छुट्टी",c_who:"WHO दिवस",c_mohfw:"MoHFW / AAM",c_week:"अभियान",c_gl:"वैश्विक दिवस",c_in:"अंतरराष्ट्रीय दिवस",c_na:"राष्ट्रीय दिवस"},
+or:{h1:"2027 ଜନସ୍ୱାସ୍ଥ୍ୟ କ୍ୟାଲେଣ୍ଡର",hp:"WHO ଦିବସ, ସ୍ୱାସ୍ଥ୍ୟ ମନ୍ତ୍ରଣାଳୟ ଓ ଆୟୁଷ୍ମାନ ଭାରତର ସ୍ୱାସ୍ଥ୍ୟ ଦିବସ ଏବଂ କେନ୍ଦ୍ର ସରକାରଙ୍କ ଛୁଟି, ସବୁ ଗୋଟିଏ ସ୍ଥାନରେ।",org:"ICMR-NIHR, ଭୁବନେଶ୍ୱର",
+r_h:"2027 ପରେ: ଏକ ନୂଆ ଜୀବନ",r_p:"2028 ଜାନୁଆରୀ 1 ରେ ଓଲଟା ଟ୍ୟାବ୍ ଖୋଲନ୍ତୁ, କ୍ରସ୍-ଡିଭାଇଡର ହଟାନ୍ତୁ ଏବଂ କ୍ୟାଲେଣ୍ଡରକୁ ଭିତରପଟୁ ବାହାରକୁ ଓଲଟାଇ ଉଦ୍ଭିଦ ପ୍ରିଣ୍ଟ ଦେଖନ୍ତୁ।",
+r1t:"ଫୁଲ ଗମଲା ଆବରଣ",r1d:"9 ସେମି ଗମଲା କିମ୍ବା ସକ୍ୟୁଲେଣ୍ଟ ଜାରରେ ଫିଟ୍, ପାଣିରେ କ୍ଷତି ହୁଏ ନାହିଁ।",r2t:"ଔଷଧ ବାକ୍ସ",r2d:"ଭିଟାମିନ୍, ଥର୍ମୋମିଟର ଓ ORS ପ୍ୟାକେଟ୍ ସଜାଡ଼ି ରଖନ୍ତୁ।",
+r3t:"LED ଟେବୁଲ୍ ଲଣ୍ଠନ",r3d:"ଟ୍ରାକର ଡଟ୍ ପଞ୍ଚ କରନ୍ତୁ ଓ ବ୍ୟାଟେରୀ LED ଟି-ଲାଇଟ୍ ଲଗାନ୍ତୁ।",r4t:"ବୀଜ-କାଗଜ ଆଧାର",r4d:"ମାଟିରେ ମିଶିଯାଉଥିବା ଆଧାର ଲଗାଇ ତୁଳସୀ କିମ୍ବା ଗେଣ୍ଡୁ ଉଗାନ୍ତୁ।",
+foot:"ICMR–ଜାତୀୟ ସ୍ୱାସ୍ଥ୍ୟ ଗବେଷଣା ପ୍ରତିଷ୍ଠାନ, ଭୁବନେଶ୍ୱର · ଜନସ୍ୱାସ୍ଥ୍ୟ, ଆମ ସମସ୍ତଙ୍କ ଦାୟିତ୍ୱ",
+asub:"ଆପଣଙ୍କ 2027 କ୍ୟାଲେଣ୍ଡର ସାଥୀ · ଉତ୍ତର କେବଳ ଏହି କ୍ୟାଲେଣ୍ଡରରୁ",ph:"ତାରିଖ କିମ୍ବା କାର୍ଯ୍ୟକ୍ରମ ବିଷୟରେ ପଚାରନ୍ତୁ…",greet:"ନମସ୍କାର, ମୁଁ ସୁଭ୍ରା। ଆଜି ମୁଁ ଆପଣଙ୍କୁ କିପରି ସାହାଯ୍ୟ କରିପାରିବି? (ଦୟାକରି ଆପଣଙ୍କ ପ୍ରଶ୍ନ ଇଂରାଜୀରେ ପଚାରନ୍ତୁ।)",open:"କ୍ୟାଲେଣ୍ଡରରେ {m} ଖୋଲନ୍ତୁ",
+today:"ଆଜି",tmrw:"ଆସନ୍ତାକାଲି",inN:"{n} ଦିନରେ",done:"ସମାପ୍ତ",week:"ସପ୍ତାହ",more:"ସ୍ୱାସ୍ଥ୍ୟ ପରାମର୍ଶ ଓ ଆପଣ କ’ଣ କରିପାରିବେ",tip:"ସ୍ୱାସ୍ଥ୍ୟ ପରାମର୍ଶ:",doit:"ଆପଣ କ’ଣ କରିପାରିବେ:",
+active:"ସକ୍ରିୟ ସଚେତନତା ଅଭିଯାନ",empty:"ଦେଖାଇବାକୁ କିଛି ନାହିଁ। ଉପରେ ଏକ ଫିଲ୍ଟର ପୁଣି ଚାଲୁ କରନ୍ତୁ।",face:"ପୃଷ୍ଠା",focus:"ଏହି ମାସର ଦୈନିକ ଟ୍ରାକର ଫୋକସ",
+dow:["ର","ସୋ","ମ","ବୁ","ଗୁ","ଶୁ","ଶ"],sg0:"ପରବର୍ତ୍ତୀ କାର୍ଯ୍ୟକ୍ରମ",sg1:"ଅକ୍ଟୋବରର ଛୁଟି",sg2:"ବିଶ୍ୱ ହୃଦୟ ଦିବସ କେବେ?",sg3:"ଜୁନର ସ୍ୱାସ୍ଥ୍ୟ ପରାମର୍ଶ",sg4:"WHO ର କେତୋଟି ଦିବସ?",
+c_govt:"ଛୁଟି",c_who:"WHO ଦିବସ",c_mohfw:"MoHFW / AAM",c_week:"ଅଭିଯାନ",c_gl:"ବିଶ୍ୱ ଦିବସ",c_in:"ଅନ୍ତର୍ଜାତୀୟ ଦିବସ",c_na:"ରାଷ୍ଟ୍ରୀୟ ଦିବସ"}};
+const MNL={en:["January","February","March","April","May","June","July","August","September","October","November","December"],
+hi:["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"],
+or:["ଜାନୁଆରୀ","ଫେବୃଆରୀ","ମାର୍ଚ୍ଚ","ଅପ୍ରେଲ","ମେ","ଜୁନ","ଜୁଲାଇ","ଅଗଷ୍ଟ","ସେପ୍ଟେମ୍ବର","ଅକ୍ଟୋବର","ନଭେମ୍ବର","ଡିସେମ୍ବର"]};
+const MSH={hi:["जन","फ़र","मार्च","अप्रैल","मई","जून","जुल","अग","सित","अक्टू","नव","दिस"],or:["ଜାନୁ","ଫେବୃ","ମାର୍ଚ୍ଚ","ଅପ୍ର","ମେ","ଜୁନ","ଜୁଲା","ଅଗ","ସେପ୍ଟେ","ଅକ୍ଟୋ","ନଭେ","ଡିସେ"]};
+const THEME={hi:{jan:"उपेक्षित उष्णकटिबंधीय रोग और कुष्ठ उन्मूलन",feb:"विश्व कैंसर दिवस",mar:"विश्व क्षय रोग (टीबी) दिवस",apr:"विश्व स्वास्थ्य दिवस और टीकाकरण",may:"हाथ की स्वच्छता और तंबाकू-मुक्त जीवन",jun:"रक्तदान और योग से स्वास्थ्य",jul:"विश्व हेपेटाइटिस दिवस और डेंगू-रोधी माह",aug:"विश्व स्तनपान सप्ताह",sep:"पोषण माह और विश्व हृदय दिवस",oct:"विश्व मानसिक स्वास्थ्य दिवस",nov:"मधुमेह और एएमआर जागरूकता",dec:"विश्व एड्स दिवस और सार्वभौमिक स्वास्थ्य कवरेज"},
+or:{jan:"ଅବହେଳିତ ଉଷ୍ଣମଣ୍ଡଳୀୟ ରୋଗ ଓ କୁଷ୍ଠ ନିରାକରଣ",feb:"ବିଶ୍ୱ କର୍କଟ ଦିବସ",mar:"ବିଶ୍ୱ ଯକ୍ଷ୍ମା (ଟିବି) ଦିବସ",apr:"ବିଶ୍ୱ ସ୍ୱାସ୍ଥ୍ୟ ଦିବସ ଓ ଟୀକାକରଣ",may:"ହାତ ସ୍ୱଚ୍ଛତା ଓ ତମାଖୁମୁକ୍ତ ଜୀବନ",jun:"ରକ୍ତଦାନ ଓ ଯୋଗ ସୁସ୍ଥତା",jul:"ବିଶ୍ୱ ହେପାଟାଇଟିସ୍ ଦିବସ ଓ ଡେଙ୍ଗୁ ପ୍ରତିରୋଧ",aug:"ବିଶ୍ୱ ସ୍ତନ୍ୟପାନ ସପ୍ତାହ",sep:"ପୋଷଣ ମାସ ଓ ବିଶ୍ୱ ହୃଦୟ ଦିବସ",oct:"ବିଶ୍ୱ ମାନସିକ ସ୍ୱାସ୍ଥ୍ୟ ଦିବସ",nov:"ମଧୁମେହ ଓ AMR ସଚେତନତା",dec:"ବିଶ୍ୱ ଏଡ୍ସ ଦିବସ ଓ ସର୍ବଜନୀନ ସ୍ୱାସ୍ଥ୍ୟ ସୁରକ୍ଷା"}};
+const SUGQ=["Next event","Holidays in October","When is World Heart Day?","Health tip for June","How many WHO days?"];
+const BOT={en:{b_hello:"Hello! Ask me about the health days, holidays and campaigns in the 2027 calendar.",b_thx:"You’re welcome! Ask me about any month or event in the calendar.",b_help:"I only use the data in this 2027 calendar. Try “Holidays in October”, “What is on 21 June?”, “When is World TB Day?” or “How many WHO days are there?”",b_off1:"Please ask a valid question, or ask from the calendar only. Try “Holidays in October”.",b_off2:"Sorry, I can’t help with that. I only know the events and dates in this calendar.",b_tipm:"Tell me a month and I’ll share its theme and health tip, for example “Health tip for June”.",b_nf:"I couldn’t find that in the 2027 calendar. Try a month, a holiday or a health day name.",b_end:"The 2027 calendar has ended.",b_start:"The calendar starts in January 2027, so here are the first events. ",b_none:"I couldn’t find any matching entries in the 2027 calendar.",b_in:" in {m}",b_and:" and ",b_entries:"entries",b_count:"There {be} <b>{n}</b> {what}{where} in the calendar.",b_next:"Next up:",b_found:"Here’s what I found:",b_ison:"<b>{t}</b> is on <b>{d} {m} 2027</b> ({w}).",b_day:"Here’s what is listed on {day}{mo}:",b_listed:"Here’s what’s listed{cat}{where}:",b_more:"…and {n} more. Ask by month to see the rest.",l_gl:"global days",l_in:"international days",l_na:"national days",l_govt:"holidays",l_who:"WHO days",l_mohfw:"MoHFW / AAM days",l_week:"campaigns and weeks"},
+hi:{b_hello:"नमस्ते! 2027 कैलेंडर के स्वास्थ्य दिवस, छुट्टियों और अभियानों के बारे में मुझसे पूछें।",b_thx:"आपका स्वागत है! कैलेंडर के किसी भी महीने या कार्यक्रम के बारे में पूछें।",b_help:"मैं केवल इस 2027 कैलेंडर के डेटा का उपयोग करती हूँ। अंग्रेज़ी में पूछें, जैसे “Holidays in October”, “What is on 21 June?”, “When is World TB Day?” या “How many WHO days are there?”",b_off1:"कृपया सही प्रश्न पूछें, या केवल कैलेंडर से जुड़ा पूछें। आज़माएँ: “Holidays in October”।",b_off2:"क्षमा करें, इसमें मैं मदद नहीं कर सकती। मुझे केवल इस कैलेंडर के कार्यक्रम और तारीख़ें पता हैं।",b_tipm:"मुझे कोई महीना बताइए, मैं उसका विषय और स्वास्थ्य सुझाव बताऊँगी, जैसे “Health tip for June”।",b_nf:"2027 कैलेंडर में यह नहीं मिला। कोई महीना, छुट्टी या स्वास्थ्य दिवस का नाम (अंग्रेज़ी में) आज़माएँ।",b_end:"2027 का कैलेंडर समाप्त हो चुका है।",b_start:"कैलेंडर जनवरी 2027 से शुरू होता है, इसलिए ये पहले कार्यक्रम हैं। ",b_none:"2027 कैलेंडर में कोई मेल खाती प्रविष्टि नहीं मिली।",b_in:" {m} में",b_and:" और ",b_entries:"प्रविष्टियाँ",b_count:"कैलेंडर में{where} <b>{n}</b> {what} हैं।",b_next:"अगले कार्यक्रम:",b_found:"मुझे यह मिला:",b_ison:"<b>{t}</b> <b>{d} {m} 2027</b> को है ({w})।",b_day:"{day}{mo} को ये दर्ज हैं:",b_listed:"ये दर्ज हैं{cat}{where}:",b_more:"…और {n} अन्य। बाकी देखने के लिए महीने के अनुसार पूछें।",l_gl:"वैश्विक दिवस",l_in:"अंतरराष्ट्रीय दिवस",l_na:"राष्ट्रीय दिवस",l_govt:"छुट्टियाँ",l_who:"WHO दिवस",l_mohfw:"MoHFW / AAM दिवस",l_week:"अभियान और सप्ताह"},
+or:{b_hello:"ନମସ୍କାର! 2027 କ୍ୟାଲେଣ୍ଡରର ସ୍ୱାସ୍ଥ୍ୟ ଦିବସ, ଛୁଟି ଓ ଅଭିଯାନ ବିଷୟରେ ମୋତେ ପଚାରନ୍ତୁ।",b_thx:"ଆପଣଙ୍କୁ ସ୍ୱାଗତ! କ୍ୟାଲେଣ୍ଡରର ଯେକୌଣସି ମାସ କିମ୍ବା କାର୍ଯ୍ୟକ୍ରମ ବିଷୟରେ ପଚାରନ୍ତୁ।",b_help:"ମୁଁ କେବଳ ଏହି 2027 କ୍ୟାଲେଣ୍ଡରର ତଥ୍ୟ ବ୍ୟବହାର କରେ। ଇଂରାଜୀରେ ପଚାରନ୍ତୁ, ଯେପରି “Holidays in October”, “What is on 21 June?”, “When is World TB Day?” କିମ୍ବା “How many WHO days are there?”",b_off1:"ଦୟାକରି ଏକ ବୈଧ ପ୍ରଶ୍ନ ପଚାରନ୍ତୁ, କିମ୍ବା କେବଳ କ୍ୟାଲେଣ୍ଡର ବିଷୟରେ ପଚାରନ୍ତୁ। ଚେଷ୍ଟା କରନ୍ତୁ: “Holidays in October”।",b_off2:"କ୍ଷମା କରିବେ, ଏଥିରେ ମୁଁ ସାହାଯ୍ୟ କରିପାରିବି ନାହିଁ। ମୁଁ କେବଳ ଏହି କ୍ୟାଲେଣ୍ଡରର କାର୍ଯ୍ୟକ୍ରମ ଓ ତାରିଖ ଜାଣେ।",b_tipm:"ମୋତେ ଏକ ମାସ କୁହନ୍ତୁ, ମୁଁ ତା’ର ବିଷୟ ଓ ସ୍ୱାସ୍ଥ୍ୟ ପରାମର୍ଶ କହିବି, ଯେପରି “Health tip for June”।",b_nf:"2027 କ୍ୟାଲେଣ୍ଡରରେ ଏହା ମିଳିଲା ନାହିଁ। ଏକ ମାସ, ଛୁଟି କିମ୍ବା ସ୍ୱାସ୍ଥ୍ୟ ଦିବସର ନାମ (ଇଂରାଜୀରେ) ଚେଷ୍ଟା କରନ୍ତୁ।",b_end:"2027 କ୍ୟାଲେଣ୍ଡର ସମାପ୍ତ ହୋଇଯାଇଛି।",b_start:"କ୍ୟାଲେଣ୍ଡର ଜାନୁଆରୀ 2027 ରୁ ଆରମ୍ଭ, ତେଣୁ ଏଗୁଡ଼ିକ ପ୍ରଥମ କାର୍ଯ୍ୟକ୍ରମ। ",b_none:"2027 କ୍ୟାଲେଣ୍ଡରରେ କୌଣସି ମେଳ ଖାଉଥିବା ଏଣ୍ଟ୍ରି ମିଳିଲା ନାହିଁ।",b_in:" {m} ରେ",b_and:" ଓ ",b_entries:"ଏଣ୍ଟ୍ରି",b_count:"କ୍ୟାଲେଣ୍ଡରରେ{where} <b>{n}</b> {what} ଅଛି।",b_next:"ପରବର୍ତ୍ତୀ କାର୍ଯ୍ୟକ୍ରମ:",b_found:"ମୁଁ ଏହା ପାଇଲି:",b_ison:"<b>{t}</b> <b>{d} {m} 2027</b> ରେ ଅଛି ({w})।",b_day:"{day}{mo} ରେ ଏହା ତାଲିକାଭୁକ୍ତ:",b_listed:"ଏହା ତାଲିକାଭୁକ୍ତ{cat}{where}:",b_more:"…ଏବଂ ଆଉ {n}ଟି। ବାକି ଦେଖିବାକୁ ମାସ ଅନୁସାରେ ପଚାରନ୍ତୁ।",l_gl:"ବିଶ୍ୱ ଦିବସ",l_in:"ଅନ୍ତର୍ଜାତୀୟ ଦିବସ",l_na:"ରାଷ୍ଟ୍ରୀୟ ଦିବସ",l_govt:"ଛୁଟି",l_who:"WHO ଦିବସ",l_mohfw:"MoHFW / AAM ଦିବସ",l_week:"ଅଭିଯାନ ଓ ସପ୍ତାହ"}};
+Object.keys(BOT).forEach(k=>Object.assign(I18N[k],BOT[k]));
+const DNL={en:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],hi:["रविवार","सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"],or:["ରବିବାର","ସୋମବାର","ମଙ୍ଗଳବାର","ବୁଧବାର","ଗୁରୁବାର","ଶୁକ୍ରବାର","ଶନିବାର"]};
+const DNS={hi:["रवि","सोम","मंगल","बुध","गुरु","शुक्र","शनि"],or:["ରବି","ସୋମ","ମଙ୍ଗଳ","ବୁଧ","ଗୁରୁ","ଶୁକ୍ର","ଶନି"]};
+/* Event text translations: add more entries here (English text → translation). Anything missing stays in English. */
+const XL={hi:{"Central Govt Gazetted Holiday":"केंद्र सरकार का राजपत्रित अवकाश","Central Govt Holiday":"केंद्र सरकार का अवकाश","Central Govt Holiday (Subject to Moon)":"केंद्र सरकार का अवकाश (चाँद दिखने पर निर्भर)","Republic Day":"गणतंत्र दिवस","Id-ul-Fitr*":"ईद-उल-फ़ित्र*","Holi":"होली","Good Friday":"गुड फ्राइडे","Ram Navami":"राम नवमी","Mahavir Jayanti":"महावीर जयंती","Id-ul-Zuha (Bakrid)*":"ईद-उल-ज़ुहा (बकरीद)*","Buddha Purnima":"बुद्ध पूर्णिमा","Muharram*":"मुहर्रम*","Independence Day & Id-e-Milad*":"स्वतंत्रता दिवस और ईद-ए-मिलाद*","Independence Day":"स्वतंत्रता दिवस","Janmashtami (Vaishnav)":"जन्माष्टमी (वैष्णव)","Mahatma Gandhi's Birthday":"महात्मा गांधी जयंती","Dussehra (Vijaya Dashami)":"दशहरा (विजयादशमी)","Diwali (Deepavali)":"दिवाली (दीपावली)","Guru Nanak's Birthday":"गुरु नानक जयंती","Christmas Day":"क्रिसमस"},
+or:{"Central Govt Gazetted Holiday":"କେନ୍ଦ୍ର ସରକାରଙ୍କ ରାଜପତ୍ରିତ ଛୁଟି","Central Govt Holiday":"କେନ୍ଦ୍ର ସରକାରଙ୍କ ଛୁଟି","Central Govt Holiday (Subject to Moon)":"କେନ୍ଦ୍ର ସରକାରଙ୍କ ଛୁଟି (ଚନ୍ଦ୍ରଦର୍ଶନ ଅନୁସାରେ)","Republic Day":"ଗଣତନ୍ତ୍ର ଦିବସ","Id-ul-Fitr*":"ଇଦ୍-ଉଲ୍-ଫିତର*","Holi":"ହୋଲି","Good Friday":"ଗୁଡ୍ ଫ୍ରାଇଡେ","Ram Navami":"ରାମ ନବମୀ","Mahavir Jayanti":"ମହାବୀର ଜୟନ୍ତୀ","Id-ul-Zuha (Bakrid)*":"ଇଦ୍-ଉଲ୍-ଜୁହା (ବକ୍ରିଦ)*","Buddha Purnima":"ବୁଦ୍ଧ ପୂର୍ଣ୍ଣିମା","Muharram*":"ମହରମ*","Independence Day & Id-e-Milad*":"ସ୍ୱାଧୀନତା ଦିବସ ଓ ଇଦ୍-ଏ-ମିଲାଦ*","Independence Day":"ସ୍ୱାଧୀନତା ଦିବସ","Janmashtami (Vaishnav)":"ଜନ୍ମାଷ୍ଟମୀ (ବୈଷ୍ଣବ)","Mahatma Gandhi's Birthday":"ମହାତ୍ମା ଗାନ୍ଧୀଙ୍କ ଜୟନ୍ତୀ","Dussehra (Vijaya Dashami)":"ଦଶହରା (ବିଜୟା ଦଶମୀ)","Diwali (Deepavali)":"ଦୀପାବଳୀ (ଦିୱାଳି)","Guru Nanak's Birthday":"ଗୁରୁ ନାନକ ଜୟନ୍ତୀ","Christmas Day":"କ୍ରିସମାସ ଦିବସ"}};
+const TX=s=>lang==="en"?s:(((XL[lang]||{})[s])||s);
+let lang="en",chosen=false;
+try{const s=localStorage.getItem("phc-lang");if(I18N[s]){lang=s;chosen=true}}catch(e){}
+const L=k=>{const v=I18N[lang][k];return v!==undefined?v:I18N.en[k]};
+const catL=k=>L("c_"+k);
+const msh=m=>lang==="en"?m.short:MSH[lang][m.num-1];
+const mtheme=m=>lang==="en"?m.theme:((THEME[lang]||{})[m.id]||m.theme);
 const MONTHS = [{"num": 1, "id": "jan", "name": "JANUARY 2027", "short": "Jan", "face": 1, "theme": "NTDs & Leprosy Elimination", "icon_key": "shield_plus", "days": {"12": [["mohfw", "National Youth Day", "HWC Calendar"]], "24": [["mohfw", "National Girl Child Day", "MoHFW / AAM"]], "26": [["govt", "Republic Day", "Central Govt Gazetted Holiday"]], "30": [["who", "World Leprosy Day & World NTDs Day", "WHO / MoHFW Anti-Leprosy Day"]]}, "weeks": [], "action": "Stay hydrated (8 glasses/day) & complete 6,000+ daily steps."}, {"num": 2, "id": "feb", "name": "FEBRUARY 2027", "short": "Feb", "face": 1, "theme": "World Cancer Day", "icon_key": "ribbon", "days": {"4": [["who", "World Cancer Day", "WHO / MoHFW / HWC"]], "10": [["mohfw", "National Deworming Day & National Filaria Day", "MoHFW / AAM (MDA Campaign)"]], "11": [["mohfw", "International Epilepsy Day", "MoHFW / HWC"]]}, "weeks": [["Feb (Annual)", "Unified Annual Mass Drug Administration (MDA) Campaign for LF Elimination"]], "action": "Schedule preventive screenings & avoid processed tobacco/alcohol."}, {"num": 3, "id": "mar", "name": "MARCH 2027", "short": "Mar", "face": 2, "theme": "World Tuberculosis (TB) Day", "icon_key": "lungs", "days": {"3": [["who", "World Hearing Day", "WHO / MoHFW / AAM"]], "8": [["mohfw", "International Women's Day", "MoHFW / HWC"]], "10": [["govt", "Id-ul-Fitr*", "Central Govt Holiday (Subject to Moon)"], ["mohfw", "National GDM Awareness Day", "MoHFW / HWC"]], "12": [["mohfw", "World Kidney Day", "MoHFW / AAM"]], "16": [["mohfw", "National Immunization / Vaccination Day", "MoHFW"]], "20": [["mohfw", "World Oral Health Day", "MoHFW / AAM"]], "23": [["govt", "Holi", "Central Govt Gazetted Holiday"]], "24": [["who", "World Tuberculosis (TB) Day", "WHO / MoHFW / AAM"]], "26": [["govt", "Good Friday", "Central Govt Gazetted Holiday"]]}, "weeks": [], "action": "Monitor persistent cough (>2 weeks) & practice daily oral hygiene."}, {"num": 4, "id": "apr", "name": "APRIL 2027", "short": "Apr", "face": 2, "theme": "World Health Day & Immunization", "icon_key": "globe_heart", "days": {"7": [["who", "World Health Day", "WHO / HWC"]], "11": [["mohfw", "National Safe Motherhood Day", "MoHFW / AAM"]], "14": [["who", "World Chagas Disease Day", "WHO"], ["mohfw", "Ayushman Bharat HWC Day", "HWC Calendar"]], "15": [["govt", "Ram Navami", "Central Govt Gazetted Holiday"]], "19": [["govt", "Mahavir Jayanti", "Central Govt Gazetted Holiday"], ["mohfw", "World Liver Day", "MoHFW"]], "25": [["who", "World Malaria Day", "WHO / MoHFW / AAM"]]}, "weeks": [["24–30 Apr", "World Immunization Week (WHO / MoHFW / AAM)"]], "week_days": [24, 25, 26, 27, 28, 29, 30], "action": "Verify family vaccination cards & prevent stagnant water around home."}, {"num": 5, "id": "may", "name": "MAY 2027", "short": "May", "face": 3, "theme": "Hand Hygiene & Tobacco-Free Life", "icon_key": "hands_leaf", "days": {"5": [["who", "World Hand Hygiene Day", "WHO"], ["mohfw", "International Midwives Day", "MoHFW / HWC"]], "12": [["mohfw", "International Nurses Day", "MoHFW / HWC"]], "16": [["mohfw", "National Dengue Day", "MoHFW / AAM"]], "17": [["govt", "Id-ul-Zuha (Bakrid)*", "Central Govt Holiday"], ["mohfw", "World Hypertension Day", "MoHFW / AAM"]], "20": [["govt", "Buddha Purnima", "Central Govt Gazetted Holiday"]], "28": [["mohfw", "Menstrual Hygiene Day", "MoHFW / AAM / HWC"]], "31": [["who", "World No Tobacco Day", "WHO / MoHFW / AAM"]]}, "weeks": [["May (UN)", "UN Global Road Safety Week"], ["28 May–8 Jun", "Intensified Diarrhoea Control Fortnight (HWC)"]], "week_days": [28, 29, 30, 31], "action": "Wash hands with soap for 20s, check blood pressure, & stay tobacco-free."}, {"num": 6, "id": "jun", "name": "JUNE 2027", "short": "Jun", "face": 3, "theme": "Blood Donation & Yoga Wellness", "icon_key": "blood_yoga", "days": {"7": [["who", "World Food Safety Day", "WHO"]], "14": [["who", "World Blood Donor Day", "WHO / MoHFW / HWC"]], "16": [["govt", "Muharram*", "Central Govt Holiday"]], "19": [["mohfw", "World Sickle Cell Day", "MoHFW / AAM"]], "21": [["mohfw", "International Day of Yoga", "MoHFW / AAM / HWC"]], "26": [["mohfw", "International Day Against Drug Abuse", "MoHFW / AAM"]]}, "weeks": [["1–8 Jun", "Intensified Diarrhoea Control Fortnight (cont.)"], ["Jun–Jul", "Stop Diarrhoea Campaign (MoHFW / AAM)"]], "week_days": [1, 2, 3, 4, 5, 6, 7, 8], "action": "Practice 20 mins of daily yoga/stretching & ensure safe drinking water."}, {"num": 7, "id": "jul", "name": "JULY 2027", "short": "Jul", "face": 4, "theme": "World Hepatitis Day & Anti-Dengue", "icon_key": "liver_cross", "days": {"1": [["mohfw", "National Doctor's Day", "MoHFW / HWC"]], "11": [["mohfw", "World Population Day", "MoHFW / AAM / HWC"]], "25": [["who", "World Drowning Prevention Day", "WHO"]], "28": [["who", "World Hepatitis Day", "WHO / MoHFW / AAM"]]}, "weeks": [["11–17 Jul", "World Population Week (MoHFW / AAM)"], ["All July", "Anti-Dengue Month & Stop Diarrhoea Campaign"]], "week_days": [11, 12, 13, 14, 15, 16, 17], "action": "Keep water containers covered & check Hepatitis B vaccination status."}, {"num": 8, "id": "aug", "name": "AUGUST 2027", "short": "Aug", "face": 4, "theme": "World Breastfeeding Week", "icon_key": "mother_child", "days": {"10": [["mohfw", "National Deworming Day", "MoHFW / AAM / HWC"]], "15": [["govt", "Independence Day & Id-e-Milad*", "Central Govt Gazetted Holiday"]], "25": [["govt", "Janmashtami (Vaishnav)", "Central Govt Gazetted Holiday"]]}, "weeks": [["1–7 Aug", "World Breastfeeding Week (WHO / MoHFW / AAM)"]], "week_days": [1, 2, 3, 4, 5, 6, 7], "action": "Support maternal nutrition & balanced iron-rich seasonal meals."}, {"num": 9, "id": "sep", "name": "SEPTEMBER 2027", "short": "Sep", "face": 5, "theme": "Nutrition Month & World Heart Day", "icon_key": "heart_pulse", "days": {"10": [["who", "World Suicide Prevention Day", "WHO / MoHFW"]], "17": [["who", "World Patient Safety Day", "WHO / MoHFW / AAM"]], "23": [["mohfw", "Ayushman Bharat PM-JAY Day", "HWC Calendar"]], "27": [["mohfw", "Ayushman Bharat Digital Mission Day", "HWC Calendar"]], "28": [["who", "World Rabies Day", "WHO / MoHFW / AAM"], ["mohfw", "International Safe Abortion Day", "MoHFW / AAM"]], "29": [["mohfw", "World Heart Day", "MoHFW / AAM / HWC"]]}, "weeks": [["1–7 Sep", "National Nutrition Week (MoHFW / HWC)"], ["All Sep", "National Nutrition Month (Poshan Maah)"]], "week_days": [1, 2, 3, 4, 5, 6, 7], "action": "Cut excess salt/sugar, walk 30 mins daily, & check in on loved ones."}, {"num": 10, "id": "oct", "name": "OCTOBER 2027", "short": "Oct", "face": 5, "theme": "World Mental Health Day", "icon_key": "mind_lotus", "days": {"1": [["mohfw", "World Elderly Day", "MoHFW / AAM / HWC"]], "2": [["govt", "Mahatma Gandhi's Birthday", "Central Govt Gazetted Holiday"]], "9": [["govt", "Dussehra (Vijaya Dashami)", "Central Govt Gazetted Holiday"]], "10": [["who", "World Mental Health Day", "WHO / MoHFW / AAM"]], "11": [["mohfw", "International Day of the Girl Child", "MoHFW"]], "25": [["mohfw", "PM-ABHIM Day", "HWC Calendar"]], "29": [["govt", "Diwali (Deepavali)", "Central Govt Gazetted Holiday"], ["mohfw", "World Stroke Day", "MoHFW"]]}, "weeks": [["20–26 Oct", "International Lead Poisoning Prevention Week (WHO)"]], "week_days": [20, 21, 22, 23, 24, 25, 26], "action": "Take 10 mins daily for mindful breathing, sleep 7–8 hrs, & unplug."}, {"num": 11, "id": "nov", "name": "NOVEMBER 2027", "short": "Nov", "face": 6, "theme": "Diabetes & AMR Awareness", "icon_key": "glucose_drop", "days": {"7": [["mohfw", "National Cancer Awareness Day", "MoHFW / AAM / HWC"]], "12": [["mohfw", "World Pneumonia Day", "MoHFW / HWC"]], "14": [["govt", "Guru Nanak's Birthday", "Central Govt Holiday"], ["who", "World Diabetes Day & Children's Day", "WHO / MoHFW / AAM"]], "15": [["who", "World Prematurity Day (WHO)", "WHO (MoHFW observes 17 Nov)"]], "17": [["who", "World Cervical Cancer Elimination Day", "WHO"], ["mohfw", "World COPD Day (3rd Wed) & Prematurity Day", "MoHFW / AAM"]], "25": [["mohfw", "Elimination of Violence Against Women Day", "HWC / UN 16 Days Start"]]}, "weeks": [["12 Nov–Feb", "SAANS Campaign (Pneumonia Control)"], ["12 Nov–4 Dec", "Vasectomy Fortnight (MoHFW / AAM)"], ["15–21 Nov", "National Newborn Week (MoHFW / AAM)"], ["18–24 Nov", "World AMR Awareness Week (WHO)"], ["25 Nov–10 Dec", "16 Days of Activism Against Gender-Based Violence"]], "week_days": [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30], "action": "Never self-medicate antibiotics & monitor fasting blood glucose."}, {"num": 12, "id": "dec", "name": "DECEMBER 2027", "short": "Dec", "face": 6, "theme": "World AIDS Day & Universal Health Coverage", "icon_key": "care_hands", "days": {"1": [["who", "World AIDS Day", "WHO / MoHFW / AAM"]], "3": [["who", "International Day of Persons with Disabilities", "WHO / MoHFW"]], "10": [["mohfw", "Human Rights Day", "HWC / End of 16 Days Activism"]], "12": [["who", "Universal Health Coverage (UHC) Day", "WHO / HWC"]], "25": [["govt", "Christmas Day", "Central Govt Gazetted Holiday"]]}, "weeks": [["1–10 Dec", "16 Days of Activism Against Gender-Based Violence (cont.)"]], "week_days": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "action": "Review your annual health goals & flip the calendar inside-out for 2028!"}];
 
 /* Inline SVG icon system: duotone (tinted fill + detail strokes), scalable, emoji-free. */
@@ -362,11 +463,11 @@ try{JSON.parse(localStorage.getItem("phc-saved")||"[]").forEach(k=>saved.add(k))
 function paintSaved(){const el=document.getElementById("sSaved");if(el)el.textContent=saved.size}
 function cdText(m,d){
   const now=new Date(),a=new Date(now.getFullYear(),now.getMonth(),now.getDate()),n=Math.round((new Date(2027,m.num-1,d)-a)/864e5);
-  return n===0?"Today":n===1?"Tomorrow":n>1?"in "+n+" days":"Done";
+  return n===0?L("today"):n===1?L("tmrw"):n>1?L("inN").replace("{n}",n):L("done");
 }
-function evCard(m,d,c,t,s){
+function evCard(m,d,c,t,s,x){
   const k=m.id+"-"+(d||"w")+"-"+t.slice(0,18),st=saved.has(k);
-  return `<div class="ev" ${d?`data-d="${d}"`:""} style="--c:var(${CATS[c][1]})"><div class="badge${d?"":" wkb"}">${d?`${d}<small>${m.short}</small>`:"WEEK"}<span class="em">${icon(t,c)}</span></div><div class="eb"><div class="et">${t}</div><div class="es">${s}</div><div class="meta"><span class="tag">${TAG[c]}</span>${d?`<span class="cd">${cdText(m,d)}</span>`:""}</div></div><button class="star${st?" on":""}" type="button" data-k="${k}" aria-label="Save reminder" aria-pressed="${st}">${st?"★":"☆"}</button></div>`;
+  return `<div class="ev" ${d?`data-d="${d}"`:""} style="--c:var(${CATS[c][1]})"><div class="badge${d?"":" wkb"}">${d?`${d}<small>${msh(m)}</small>`:L("week")}<span class="em">${icon(t,c)}</span></div><div class="eb"><div class="et">${TX(t)}</div><div class="es">${TX(s)}</div>${x?`<details class="more"><summary>${L("more")}</summary>${x.d&&x.d!==s?`<p>${TX(x.d)}</p>`:""}<p><b>${L("tip")}</b> ${TX(x.t)}</p><p><b>${L("doit")}</b> ${TX(x.w)}</p></details>`:""}<div class="meta"><span class="tag">${catL(c)}</span>${d?`<span class="cd">${cdText(m,d)}</span>`:""}</div></div><button class="star${st?" on":""}" type="button" data-k="${k}" aria-label="Save reminder" aria-pressed="${st}">${st?"★":"☆"}</button></div>`;
 }
 const HUES=[205,330,170,145,25,190,265,350,40,285,15,225];
 const CATS={govt:["Holiday","--govt"],who:["WHO day","--who"],mohfw:["MoHFW / AAM","--mohfw"],week:["Campaign","--week"]};
@@ -375,6 +476,144 @@ const on={govt:1,who:1,mohfw:1,week:1};
 const $=id=>document.getElementById(id);
 let cur="jan";
 
+/* ===== SIMPLE EDITION HEALTH DAYS (add new ones here) =====
+   One line per day:  month|day|type|title|about|health tip|what you can do
+   month 1-12 · type g=Global(blue) i=International(maroon) n=National(green) h=Central holiday(red)
+   day: 12  |  r24-30 (week inside the month)  |  M:Whole of July  |  W:One week  |  x28:28 May – 8 Jun (starts on 28, runs into next month)
+   Entries that already exist on the same day get the tip added; the rest are new. The calendar AND Subhra both read this list. */
+const HD_RAW=`
+1|1|i|World Braille Day|Remembering how blind people read and write with raised dots (Braille).|Eat carrots, spinach and papaya to keep your eyes strong.|Be kind and helpful to visually impaired friends and classmates.
+1|12|n|National Youth Day|Celebrates the energy and good health of young people in India.|Play or exercise 30 minutes and sleep 7–8 hours every night.|Join a morning walk, sport or health talk at school or college.
+1|24|n|National Girl Child Day|Every girl deserves good food, education and care.|Green leafy vegetables and dal keep girls strong and energetic.|Encourage girls at home to study, play sports and eat healthy meals.
+1|25|g|World Leprosy Day|Leprosy (skin disease with numb patches) is fully curable and does not spread by touch or sitting together.|If a pale or red skin patch has no feeling, show it to a doctor early.|Never tease or avoid people with leprosy. Free medicine is available at government clinics.
+1|30|n|Anti-Leprosy Day|India's own Anti-Leprosy Day, marked with World Leprosy Day.|If a pale or red skin patch has no feeling, show it to a doctor early.|Never tease or avoid people with leprosy. Free medicine is available at government clinics.
+1|26|h|Republic Day|India's national holiday celebrating our country and its people.|Keep your home, school and street clean for a healthier India.|Join a school or neighbourhood cleanliness drive today.
+1|27|n|National Donor Day|Encourages blood and organ donation to save lives.|Drink plenty of water and eat healthy food to keep your body strong.|Learn about blood and organ donation and talk about it with your parents.
+1|30|g|World Neglected Tropical Diseases (NTDs) Day|Fighting diseases spread by mosquitoes, dirty water and poor hygiene.|Drink clean water and sleep under a mosquito net.|Keep water around your house covered so mosquitoes cannot breed.
+2|4|g|World Cancer Day|Many cancers can be prevented or cured if found early.|Avoid tobacco, gutkha and smoking; eat lots of fruits and vegetables.|Remind elders in your family to go for regular check-ups.
+2|10|n|National Deworming Day & National Filaria Day|Keeps children free of stomach worms and stops mosquito-spread leg swelling (filaria).|Wear slippers or shoes outside and wash hands before eating.|Take the free worm-clearing tablet at school or the Anganwadi centre.
+2|11|i|International Epilepsy Day|Helps people understand fits (seizures) and drop false myths.|If someone has a fit, turn them gently on their side and never put anything in their mouth.|Stay calm and keep the person safe until they recover and see a doctor.
+2|15|i|International Childhood Cancer Day|Supports children fighting cancer and helps families spot early signs.|Watch for long-lasting fever, unusual tiredness or strange lumps in children.|Share kind words and support with families going through hard times.
+2|28|i|Rare Disease Day|Awareness of rare health problems that affect few people.|If a child keeps falling sick often without a clear reason, ask a doctor for a proper check-up.|Be kind and understanding to anyone living with a rare illness.
+3|3|g|World Hearing Day|How to protect our ears and hear clearly for life.|Keep earphone volume low, take breaks, and never put sharp objects in your ears.|Get a hearing check if your ears ring or you struggle to hear people.
+3|8|i|International Women's Day|Celebrates women and reminds us to care for their health and happiness.|Women should eat healthy food on time and rest properly every day.|Thank the women in your life and remind your mother or sister to get regular check-ups.
+3|10|n|National GDM Awareness Day|Reminds pregnant mothers to check blood sugar for a safe pregnancy.|Less sugar and daily walking help keep blood sugar steady.|Encourage pregnant mothers in the family to attend all doctor check-ups.
+3|10|g|World Kidney Day|Look after your kidneys, which clean your blood.|Drink 8–10 glasses of clean water daily, eat less salt, and take no painkillers without asking a doctor.|Drink an extra glass of water today instead of a sugary soft drink.
+3|12|g|World Kidney Day|Look after your kidneys, which clean your blood.|Drink 8–10 glasses of clean water daily, eat less salt, and take no painkillers without asking a doctor.|Drink an extra glass of water today instead of a sugary soft drink.
+3|16|n|National Immunization Day|Celebrates vaccines that protect children from dangerous diseases like polio.|Vaccines are safe and keep the body strong against serious illness.|Remind parents to keep every child's vaccine card up to date.
+3|20|g|World Oral Health Day|Keep teeth, gums and mouth clean and healthy.|Brush twice a day (morning and night) and rinse after sweets.|Change your toothbrush every 3 months and avoid chewing tobacco or pan masala.
+3|24|g|World Tuberculosis (TB) Day|TB (a lung disease) is completely curable with free medicine.|Cover your mouth when coughing and keep windows open for fresh air.|If someone has a cough for more than 2 weeks, tell them to get a free TB test at a government hospital.
+3|30|i|World Bipolar Day|Understanding sudden, extreme mood changes as a treatable condition.|Enough sleep and talking to someone you trust helps keep the mind balanced.|Listen kindly to friends who feel sad or stressed instead of judging them.
+4|2|i|World Autism Awareness Day|Be patient, friendly and supportive of people with autism.|Every child learns in their own way; early support helps them shine.|Include everyone in games and classroom activities.
+4|7|g|World Health Day|Celebrates good health for everyone around the world.|Eat fresh home-cooked food, drink clean water, exercise daily and sleep well.|Pick one healthy habit today and follow it for the whole month.
+4|11|n|National Safe Motherhood Day|Keeping mothers safe and healthy during pregnancy and childbirth.|Pregnant women need good food, iron tablets and enough rest.|Help expectant mothers with daily chores so they can rest.
+4|14|g|World Chagas Disease Day|Disease spread by insects in some parts of the world.|Keep rooms clean, repair wall cracks and keep food covered.|Wash hands and clean sleeping areas regularly to keep bugs away.
+4|14|n|Ayushman Bharat – Health & Wellness Centre Day|Celebrates local health centres (Ayushman Arogya Mandirs) with free check-ups and medicines near home.|Get simple check-ups early so small problems do not become big.|Visit your nearest health centre with your family to learn about its free services.
+4|17|i|World Hemophilia Day|A condition where blood takes a long time to stop bleeding.|If a small cut bleeds for a very long time, show it to a doctor right away.|Learn basic first aid and be careful during sports.
+4|19|g|World Liver Day|Protect your liver, which helps digest food and clean the body.|Eat less oily and junk food and stay away from alcohol.|Ask your parents if you have had your Hepatitis B vaccine.
+4|r24-30|g|World Immunization Week|Celebrates how vaccines protect babies, kids and adults worldwide.|Staying on schedule with vaccines keeps the whole school and community safe.|Make a poster or share one true fact about how vaccines help.
+4|25|g|World Malaria Day|Stop mosquitoes from spreading malaria fever.|Do not let dirty water collect near home and sleep under a mosquito net.|If someone has fever with shivering, help them get tested quickly at a local clinic.
+5|W:One week (dates set by UN)|i|UN Global Road Safety Week|How to stay safe while walking, cycling or riding on roads.|Wear a helmet on a two-wheeler and a seatbelt in a car. Never use a phone while crossing or driving.|Use zebra crossings and remind family to drive slowly and carefully.
+5|5|g|World Hand Hygiene Day|Clean hands stop germs from spreading.|Wash hands with soap and water for 20 seconds before eating and after using the toilet.|Teach a younger sibling or friend how to wash hands properly.
+5|5|i|International Midwives' Day|Thanks trained midwives and nurses (ANMs) who help mothers deliver safely.|Trained health workers make childbirth much safer for mother and baby.|Say thank you to the health workers and nurses in your area.
+5|8|i|World Ovarian Cancer Day|Women learning early signs of stomach or lower-belly problems.|Long-lasting bloating or belly pain should always be checked by a doctor.|Encourage women over 40 in your family to get yearly check-ups.
+5|12|i|International Nurses Day|Celebrates nurses who care for the sick with kindness every day.|Always follow the doctor's and nurse's advice when taking medicines.|Write a thank-you note or appreciate a nurse you know.
+5|16|n|National Dengue Day|Stop dengue mosquitoes before the rainy season starts.|Empty and clean water coolers, flowerpots and trays once every week.|Check around your house with your family for standing rainwater.
+5|17|g|World Hypertension Day|Check and control high blood pressure.|Eat less salt, stay active and avoid stress to keep blood pressure normal.|Remind grandparents and parents to get their blood pressure checked regularly.
+5|28|g|Menstrual Hygiene Day|How girls and women stay clean, safe and comfortable during periods.|Change pads every 4–6 hours, wrap used ones in paper and throw them in a covered dustbin.|Periods are natural and normal; never feel shy to talk about hygiene.
+5|x28:28 May – 8 Jun|n|Intensified Diarrhoea Control Fortnight|How families can quickly stop loose motions in young children.|Give ORS (Oral Rehydration Salt) in clean water and zinc tablets if a child has loose motions.|Keep an ORS packet in your home's first-aid box.
+5|31|g|World No Tobacco Day|Harm caused by cigarettes, bidis, gutkha and vapes.|Tobacco harms lungs, heart, teeth and brain; the best choice is never to start.|Encourage anyone who uses tobacco to quit. Toll-free help: 1800-11-2356.
+6|x0:Jun – Jul|n|Stop Diarrhoea Campaign|A two-month drive to protect children from stomach infections in summer and rains.|Drink boiled or filtered water and keep cooked food covered from flies.|Wash fruits and vegetables well before eating them.
+6|7|g|World Food Safety Day|Keep food clean and safe from germs.|Keep kitchens clean, cook food well and store leftovers covered.|Check the expiry date before buying packaged snacks or drinks.
+6|14|g|World Blood Donor Day|Thanks people who donate blood to save lives in emergencies.|Healthy adults aged 18–65 can safely donate blood every 3 months.|If you are 18 or older and healthy, consider donating at a nearby blood bank.
+6|19|g|World Sickle Cell Day|An inherited blood condition that causes pain and tiredness.|Drinking lots of water and staying warm in winter helps patients feel better.|Learn about sickle cell screening camps in your area and spread kind awareness.
+6|21|i|International Day of Yoga|India's ancient gift of yoga for a calm mind and flexible body.|20 minutes of simple stretching and deep breathing keeps you fresh and focused.|Join a morning yoga session at school, in a park or at home.
+6|26|i|International Day Against Drug Abuse|Warns young people to stay safe and away from harmful drugs.|Manage stress with sports, music, hobbies and talking to friends, never with drugs.|Support anyone who wants to quit bad habits and get help early. Helpline: 14446.
+6|27|n|National PTSD Awareness Day|After a scary event or accident, the mind may need time and help to heal.|Bad dreams or fear long after an accident are signs to talk to a doctor or counsellor.|Be patient and supportive to anyone who has been through a difficult event.
+7|M:Whole of July|n|Anti-Dengue Month|A month-long effort to stop dengue mosquitoes during the rains.|Wear full-sleeved clothes outside and clear rainwater from old tyres and broken pots.|Help keep your school playground and neighbourhood free of standing water.
+7|1|n|Doctor's Day|Thanks doctors across India who keep us healthy and safe.|Take the full course of medicine a doctor gives you; do not stop halfway.|Thank a doctor you know or make a simple thank-you card.
+7|6|i|World Zoonoses Day|Preventing illnesses that pass from animals to humans, like rabies.|If a dog or cat bites or scratches you, wash the wound with soap and running water for 15 minutes right away.|Always go to a hospital for a rabies injection after an animal bite; it is free at government hospitals.
+7|11|g|World Population Day|Healthy families, good planning and strong maternal care.|Good planning helps parents give every child better food, education and care.|Learn about healthy family life and share respectful awareness.
+7|r11-17|g|World Population Week|Continues the message of healthy, well-cared-for families.|Healthy mothers raise healthy children.|Share accurate health information with friends and family.
+7|25|g|World Drowning Prevention Day|Staying safe around rivers, ponds, wells and swimming pools.|Never swim alone and never leave small children alone near buckets, tubs or ponds.|Learn basic swimming and follow water safety rules.
+7|28|g|World Hepatitis Day|Protect your liver from viral infections like Hepatitis B and C.|Drink clean water and make sure doctors and dentists use brand-new needles.|Remind family members to get tested for Hepatitis at a government clinic.
+8|r1-7|g|World Breastfeeding Week|Mother's milk is the best first food for every baby.|Only mother's milk is needed for a baby's first 6 months; no water or honey.|Support new mothers with good food, water and quiet rest.
+8|10|n|National Deworming Day|The second round each year to keep children free of stomach worms.|Keep fingernails short and clean so dirt does not enter your stomach.|Take the free deworming tablet given at school or Anganwadi.
+8|12|i|International Youth Day|Celebrates young people and their mental and physical health.|Spend time outdoors with friends and take breaks from mobile phones.|Ask a friend "Are you doing okay?"; a small check-in really helps.
+8|15|h|Independence Day|Celebrates India's freedom and our duty to build a clean, healthy country.|Good health and clean surroundings are signs of a strong nation.|Plant a tree or help clean up your school campus today.
+8|19|i|World Humanitarian Day|Thanks helpers, doctors, nurses and ASHA workers during floods, storms and crises.|Keep a small torch, clean water and basic medicines at home during heavy rains.|Thank local volunteers and ASHA workers in your neighbourhood.
+9|M:Whole of September|n|National Nutrition Month (Rashtriya Poshan Maah)|A full month on eating healthy, balanced food so every child grows strong.|Eat a colourful plate: dal, roti/rice, green vegetables, curd and seasonal fruits.|Eat less packaged junk food this month and enjoy fresh home-cooked meals.
+9|r1-7|n|National Nutrition Week|Celebrates healthy Indian foods like millets (ragi, bajra), pulses and fruits.|Start the day with a healthy breakfast for energy to study and play.|Help cook one healthy meal at home this week.
+9|10|g|World Suicide Prevention Day|Listen with love and reach out to anyone feeling very lonely or sad.|You never have to carry heavy feelings alone; talking to someone you trust helps.|Save and share free helplines: Tele-MANAS 14416 and iCall 9152987821.
+9|12|i|World First Aid Day|Simple life-saving steps right after an injury or emergency.|Knowing how to clean a small cut or stop bleeding can save a life before the ambulance arrives.|Keep a neat first-aid box with bandages, cotton and antiseptic at home.
+9|17|g|World Patient Safety Day|Hospitals and patients working together for safe medical care.|Tell the doctor about any medicine allergy and check expiry dates.|Ask simple questions about your medicines so you take the right amount at the right time.
+9|21|i|World Alzheimer's Day|Awareness of memory loss in older adults.|Reading, puzzles, chatting with friends and walking keep the brain sharp.|Be patient, gentle and loving with grandparents who sometimes forget things.
+9|23|n|Ayushman Bharat – PM-JAY Day|Celebrates India's health insurance scheme for free hospital care for poor families.|Knowing about your health cards before an emergency saves stress.|Help parents check if your family has an Ayushman Card (pmjay.gov.in).
+9|27|n|Ayushman Bharat Digital Mission Day|Celebrates digital health records (ABHA ID) that make doctor visits simpler.|Keeping all medical reports in one place helps doctors treat you faster.|Ask parents to keep family medical files neat and safe.
+9|28|g|World Rabies Day|Rabies from dog bites is fully preventable with quick washing and vaccines.|Wash any animal bite with soap and running water for 15 minutes right away.|Get pet and street dogs vaccinated and never skip anti-rabies shots after a bite.
+9|28|i|International Safe Abortion Day|Women deserve safe, proper care from trained doctors.|Always visit a qualified doctor at a proper hospital; never use unsafe pills.|Respect women's health choices and support safe healthcare for all.
+9|29|g|World Heart Day|Take care of your heart every single day.|Walk or play 30 minutes daily, eat less fried food and avoid tobacco.|Go for a brisk walk with your family after dinner.
+10|1|g|World Elderly Day|Honours older adults and reminds us to care for their health and happiness.|Keep floors dry and well-lit so grandparents do not slip and fall.|Spend time talking, reading or walking with an older family member.
+10|8|i|World Sight Day|Keeping our eyes healthy and helping people who cannot see clearly.|20-20-20 rule: every 20 minutes of screen time, look 20 feet away for 20 seconds.|Take breaks from phones and get your eyes checked if the blackboard looks blurry.
+10|10|g|World Mental Health Day|Caring for your mind and feelings matters as much as caring for your body.|Good sleep, deep breaths, talking to friends and taking breaks reduce stress.|Be kind to yourself and others. If overwhelmed, call Tele-MANAS at 14416.
+10|11|i|International Day of the Girl Child|Supports the health, safety and dreams of girls everywhere.|Balanced meals and regular play help girls grow strong and confident.|Cheer on girls in school, sports and science.
+10|15|i|Global Handwashing Day|Washing hands with soap keeps millions of kids healthy.|Wash hands with soap for 20 seconds before meals and after outdoor play.|Carry a small pocket soap or sanitizer when travelling or at school.
+10|16|i|World Food Day|Eat healthy food and never waste it.|A simple meal of dal, rice/roti, vegetables and salad gives almost everything the body needs.|Take only as much food as you can finish.
+10|r20-26|i|International Lead Poisoning Prevention Week|Avoid harmful lead found in some old wall paints and uncertified products.|Wash children's hands and toys often and wipe dusty floors with a wet cloth.|Stay away from peeling paint on old walls and ask parents to buy lead-free paints.
+10|24|i|World Polio Day|India has been polio-free since 2014 thanks to polio drops.|Even though polio is gone from India, children still need their drops.|Remind parents to take children under 5 for polio drops during Pulse Polio drives.
+10|25|n|PM-Ayushman Bharat Health Infrastructure Mission Day|Celebrates stronger hospitals, labs and health clinics across India.|Know where your nearest clinic is and the ambulance numbers (108/112).|Save emergency numbers 108 and 112 in your phone.
+10|29|g|World Stroke Day|Spot a brain stroke fast to save a life.|Remember FAST: Face drooping, Arm weakness, Speech difficulty, Time to call 112 right away.|Share the word "FAST" with your family so everyone knows the warning signs.
+11|7|n|National Cancer Awareness Day|Look out for early signs of cancer and avoid tobacco.|Eat fresh fruits and vegetables, stay active and never use tobacco.|Encourage adults at home to get free health screenings at a nearby PHC.
+11|12|g|World Pneumonia Day|Protect babies and elders from serious lung infections.|Keep rooms smoke-free, wash hands often and give babies vaccines on time.|If a small child breathes very fast with a cough, take them to a doctor immediately.
+11|x12:12 Nov – 4 Dec|n|Vasectomy Fortnight|Both men and women share responsibility for healthy family planning.|Healthy planning helps families give every child better care and education.|Spread respectful, correct health facts without shyness or myths.
+11|x12:12 Nov – 28 Feb|n|SAANS Campaign|A winter campaign to protect young children from pneumonia and cold.|Keep babies warm in winter, feed them well and avoid smoke inside the house.|Tell parents to see a doctor quickly if a child has a bad cough or fever.
+11|14|g|World Diabetes Day|Keep blood sugar healthy by eating well and staying active.|Cut down on sugary drinks and sweets and move your body after meals.|Go for an outdoor game or walk with friends today.
+11|14|n|Children's Day|Celebrates kids and their right to good food, play, safety and learning.|Playing outside every day makes bones, muscles and mind stronger.|Celebrate with healthy snacks, outdoor games and big smiles.
+11|15|g|World Prematurity Day|Supports tiny babies born too early who need extra warmth and care.|Skin-to-skin holding (Kangaroo care) keeps small babies warm and helps them grow.|Help keep babies' rooms clean and calm so they can rest.
+11|r15-21|n|National Newborn Week|Simple ways to keep newborn babies warm, clean and safe.|Wash your hands with soap before touching or holding a newborn.|Help keep a quiet, clean space around newborns at home.
+11|17|g|World Cervical Cancer Elimination Day|Vaccines and regular check-ups can stop cervical cancer.|Vaccines and early check-ups protect women's health for the future.|Ask a doctor or school health teacher about the HPV vaccine for girls.
+11|17|g|World Prematurity Day|Also marked on 17 Nov worldwide to support early-born babies and their families.|Good food and regular doctor visits help mothers have healthy pregnancies.|Show kindness and care to families with newborn babies.
+11|r18-24|g|World AMR Awareness Week|Use antibiotics carefully so germs do not become too strong for medicine.|Do not take antibiotics for a simple cold or flu; only when a doctor prescribes them.|Finish the full course the doctor gives and never share leftover pills.
+11|20|i|World Children's Day|Every child has a right to be healthy, safe and happy.|Clean water, healthy food and loving care help every child grow bright.|Be a kind friend and help keep your school a happy, safe place.
+11|21|g|World COPD Day|Keep your lungs clean and strong so you can breathe easily.|Stay away from cigarette smoke and cooking-fire smoke; open windows for fresh air.|Practise slow, deep breathing in clean morning air.
+11|25|i|International Day for the Elimination of Violence Against Women|Every woman and girl deserves safety and respect.|Feeling safe and respected at home and school is important for good health.|Speak up against bullying or unfairness. Women's helpline: 181.
+11|x25:25 Nov – 10 Dec|i|16 Days of Activism against Gender-Based Violence|Sixteen days standing together to end violence against women and girls.|Treat everyone with kindness, respect and equal dignity every day.|Help make your school, home and neighbourhood safe for everyone.
+12|1|g|World AIDS Day|True facts about HIV/AIDS and ending unfair stigma.|HIV does not spread by shaking hands, hugging or sharing food.|Show kindness to everyone and never spread rumours. Free testing is available at government clinics.
+12|3|i|International Day of Persons with Disabilities|Make schools, parks and hospitals welcoming for everyone.|Everyone deserves easy access to ramps, clean restrooms and good care.|Offer a helping hand when needed and include everyone in group activities.
+12|10|i|Human Rights Day|Clean water, good food and healthcare are basic rights for all.|Taking care of our health and respecting others builds a better world.|Do one kind act today to help someone in your community.
+12|12|g|Universal Health Coverage Day|Everyone should get good healthcare without going into debt.|Regular check-ups and healthy habits help prevent big hospital bills.|Learn about free government health schemes at your local clinic.
+12|29|n|National Tick Awareness Day|Check for tiny bugs (ticks) after walking in tall grass or forests.|Wear long pants and closed shoes when walking in bushes or forests.|If you find a tick, ask an adult to remove it carefully with tweezers; never crush it with your fingers.
+`;
+Object.assign(CATS,{gl:["Global day","--gl"],"in":["International day","--in"],na:["National day","--na"]});
+Object.assign(on,{gl:1,"in":1,na:1});
+(function(){
+  const CM={g:"gl",i:"in",n:"na",h:"govt"},CL={g:"Global",i:"International",n:"National",h:"Holiday"};
+  const nz=t=>t.toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
+  const SKIP=new Set("world national international health day days week ayushman bharat and mission campaign".split(" "));
+  const key=t=>nz(t).split(" ").filter(w=>w.length>=4&&!SKIP.has(w));
+  HD_RAW.trim().split("\n").forEach(l=>{
+    const [mo,d,c,t,ds,tp,wd]=l.split("|");if(!t||!CM[c])return;
+    const m=MONTHS[+mo-1],x={d:ds,t:tp,w:wd,c:CL[c],k:CM[c]};
+    const rg=d.match(/^r(\d+)-(\d+)$/);
+    if(rg||/^[MWx]:?/.test(d)&&isNaN(+d)){
+      let sp,st=0,en=0;
+      if(rg){st=+rg[1];en=+rg[2];sp=st+"–"+en+" "+m.short}
+      else if(d[0]==="x"){const q=d.slice(1).split(":");st=+q[0];sp=q[1]}
+      else sp=d.slice(2);
+      if(st&&en)m.week_days=(m.week_days||[]).concat(Array.from({length:en-st+1},(_,i)=>st+i));
+      const kw=key(t),fw=m.weeks.find(w=>key(w[1]).some(z=>kw.includes(z)));
+      if(fw){const o=fw[2];fw[2]=o?{d:o.d+" "+ds,t:o.t+" "+tp,w:o.w+" "+wd,c:o.c,k:o.k+" "+x.k}:x}
+      else m.weeks.push([sp+" · "+CL[c],t,x]);
+      return;
+    }
+    const day=+d,arr=m.days[day]||(m.days[day]=[]),k=key(t);
+    const f=arr.find(e=>key(e[1]).some(w=>k.includes(w)));
+    if(f){const o=f[3];f[3]=o?{d:o.d+" "+ds,t:o.t+" "+tp,w:o.w+" "+wd,c:o.c,k:o.k+" "+x.k}:x}
+    else arr.push([CM[c],t,ds,x]);
+  });
+})();
+Object.assign(TAG,{gl:"Global day","in":"International day",na:"National day"});
+
 // Header stats
 let nd=0,nw=0,nh=0;
 MONTHS.forEach(m=>{nw+=m.weeks.length;Object.values(m.days).forEach(a=>a.forEach(e=>{e[0]==="govt"?nh++:nd++}))});
@@ -382,7 +621,7 @@ MONTHS.forEach(m=>{nw+=m.weeks.length;Object.values(m.days).forEach(a=>a.forEach
 
 // Filters
 $("filters").innerHTML=Object.entries(CATS).map(([k,[l,v]])=>
-  `<button class="chip on" data-k="${k}" aria-pressed="true" style="--c:var(${v})"><i></i>${l}</button>`).join("");
+  `<button class="chip on" data-k="${k}" aria-pressed="true" style="--c:var(${v})"><i></i>${catL(k)}</button>`).join("");
 $("filters").addEventListener("click",e=>{
   const b=e.target.closest(".chip");if(!b)return;
   const k=b.dataset.k;on[k]=on[k]?0:1;
@@ -391,7 +630,7 @@ $("filters").addEventListener("click",e=>{
 });
 
 function pills(){
-  $("pills").innerHTML=MONTHS.map(m=>`<button class="pill${m.id===cur?" on":""}" style="--h:${HUES[m.num-1]}" onclick="go('${m.id}')">${m.short}</button>`).join("");
+  $("pills").innerHTML=MONTHS.map(m=>`<button class="pill${m.id===cur?" on":""}" style="--h:${HUES[m.num-1]}" onclick="go('${m.id}')">${msh(m)}</button>`).join("");
   const a=$("pills").querySelector(".on");if(a)a.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
 }
 
@@ -400,7 +639,7 @@ function render(id,animate=true){
   const h=HUES[m.num-1];
   const first=new Date(2027,m.num-1,1).getDay(), len=new Date(2027,m.num,0).getDate();
   const wk=new Set(m.week_days||[]);
-  let grid=["S","M","T","W","T","F","S"].map(d=>`<div class="dow">${d}</div>`).join("")+'<div></div>'.repeat(first);
+  let grid=L("dow").map(d=>`<div class="dow">${d}</div>`).join("")+'<div></div>'.repeat(first);
   for(let d=1;d<=len;d++){
     const es=(m.days[d]||[]).filter(e=>on[e[0]]);
     const cls=["d"];
@@ -410,20 +649,20 @@ function render(id,animate=true){
     grid+=`<div class="${cls.join(" ")}" ${es.length?`role="button" tabindex="0" data-d="${d}" aria-label="${d} ${m.short}: ${es.map(e=>e[1]).join(", ")}"`:""}><span class="n">${d}</span>${es.length?`<span class="ci">${icon(es[0][1],es[0][0])}</span>`:""}</div>`;
   }
   let list="";
-  Object.keys(m.days).map(Number).sort((a,b)=>a-b).forEach(d=>m.days[d].forEach(([c,t,s])=>{
+  Object.keys(m.days).map(Number).sort((a,b)=>a-b).forEach(d=>m.days[d].forEach(([c,t,s,x])=>{
     if(!on[c])return;
-    list+=evCard(m,d,c,t,s);
+    list+=evCard(m,d,c,t,s,x);
   }));
-  if(on.week)m.weeks.forEach(([sp,t])=>{
-    list+=evCard(m,0,"week",t,sp+" · Active awareness campaign");
+  if(on.week)m.weeks.forEach(([sp,t,x])=>{
+    list+=evCard(m,0,"week",t,sp+" · "+L("active"),x);
   });
-  if(!list)list='<div class="empty">Nothing to show. Turn a filter back on above.</div>';
-  const name=m.name.charAt(0)+m.name.slice(1,-5).toLowerCase()+" 2027";
+  if(!list)list='<div class="empty">'+L("empty")+'</div>';
+  const name=lang==="en"?m.name.charAt(0)+m.name.slice(1,-5).toLowerCase()+" 2027":MNL[lang][m.num-1]+" 2027";
   $("content").innerHTML=`<article class="card" style="--h:${h}${animate?"":";animation:none"}">
-    <div class="mh"><div class="big">${svgIcon(ICONS[m.num-1],88)}</div><div class="mh-row"><div><h2>${name}</h2><div class="theme">${m.theme}</div></div><span class="face">Face ${m.face}</span></div>
+    <div class="mh"><div class="big">${svgIcon(ICONS[m.num-1],88)}</div><div class="mh-row"><div><h2>${name}</h2><div class="theme">${mtheme(m)}</div></div><span class="face">${L("face")} ${m.face}</span></div>
       <div class="arrows"><button class="arr" aria-label="Previous month" onclick="step(-1)">‹</button><button class="arr" aria-label="Next month" onclick="step(1)">›</button></div></div>
     <div class="body"><div class="cal">${grid}</div><div class="list">${list}</div>
-      <div class="tip"><div class="ic">${svgIcon(ICONS[m.num-1],28)}</div><div><b>This month’s daily tracker focus</b><span>${m.action}</span></div></div></div></article>`;
+      <div class="tip"><div class="ic">${svgIcon(ICONS[m.num-1],28)}</div><div><b>${L("focus")}</b><span>${m.action}</span></div></div></div></article>`;
 }
 
 function go(id){history.replaceState(null,"","#"+id);render(id);window.scrollTo({top:Math.max(0,document.querySelector(".nav").offsetTop-4),behavior:"smooth"})}
@@ -471,32 +710,35 @@ const MN=["January","February","March","April","May","June","July","August","Sep
 const DN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 const EV=[];
 MONTHS.forEach(m=>{
-  Object.keys(m.days).forEach(d=>m.days[d].forEach(([c,t,s])=>EV.push({m,d:+d,c,t,s})));
-  m.weeks.forEach(([sp,t])=>EV.push({m,d:0,c:"week",t,s:"Awareness campaign",sp}));
+  Object.keys(m.days).forEach(d=>m.days[d].forEach(([c,t,s,x])=>EV.push({m,d:+d,c,t,s,x})));
+  m.weeks.forEach(([sp,t,x])=>EV.push({m,d:0,c:"week",t,s:"Awareness campaign",sp,x}));
 });
 const norm=s=>s.toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
 EV.forEach(e=>e.n=norm(e.t));
 const STOP=new Set("a an the is are was were be when what whats where which who how many do does did there any all of on in at to for from me my tell about show list give find please can you i we it its this that and or with date dates calendar up".split(" "));
-const GEN=new Set("world national international health day days week weeks month months event events".split(" "));
+const GEN=new Set("world global national international health day days week weeks month months event events".split(" "));
 const CAL=new Set("holiday holidays govt government gazetted mohfw aam hwc campaign campaigns drive drives fortnight fortnights observance observances schedule happening listed tip tips focus advice theme wellness next upcoming coming soon nearest count total number".split(" "));
 const ALIAS={hiv:"aids",eid:"id",xmas:"christmas",bakrid:"zuha"};
 const ICON={govt:"calendar",who:"globe",mohfw:"hospital",week:"globe"};
-const LABEL={govt:"holidays",who:"WHO days",mohfw:"MoHFW / AAM days",week:"campaigns and weeks"};
-const OFF=["Please ask a valid question, or ask from the calendar only. Try “Holidays in October”.","Sorry, I can’t help with that. I only know the events and dates in this calendar."];
-let offN=0;const off=()=>({h:OFF[offN++%2]});
-const wd=e=>DN[new Date(2027,e.m.num-1,e.d).getDay()];
-const fd=e=>e.d?`${e.d} ${MN[e.m.num-1].slice(0,3)}, ${wd(e).slice(0,3)}`:esc(e.sp);
-const line=e=>`<div class="ln">${icon(e.t,e.c)} <b>${fd(e)}</b> · ${esc(e.t)}<small>${esc(e.s)}</small></div>`;
+const LABEL=new Proxy({},{get:(_,k)=>L("l_"+k)});
+const OFF=()=>[L("b_off1"),L("b_off2")];
+let offN=0;const off=()=>({h:OFF()[offN++%2]});
+const wd=e=>DNL[lang][new Date(2027,e.m.num-1,e.d).getDay()];
+const fd=e=>e.d?(lang==="en"?`${e.d} ${MN[e.m.num-1].slice(0,3)}, ${wd(e).slice(0,3)}`:`${e.d} ${MSH[lang][e.m.num-1]}, ${DNS[lang][new Date(2027,e.m.num-1,e.d).getDay()]}`):esc(e.sp);
+const line=e=>`<div class="ln">${icon(e.t,e.c)} <b>${fd(e)}</b> · ${esc(TX(e.t))}<small>${esc(TX(e.s))}</small></div>`;
 const tmatch=(t,w)=>w===t||(t.length>=4&&w.startsWith(t))||(w.length>=4&&t.startsWith(w));
 
+const detail=e=>e.x?`${e.s===e.x.d?"":`<div class="ln"><small>${esc(TX(e.x.d))}</small></div>`}<div class="ln"><b>${L("tip")}</b> ${esc(TX(e.x.t))}</div><div class="ln"><b>${L("doit")}</b> ${esc(TX(e.x.w))}</div>`:"";
+const TIPW=/^(tips?|focus|advice|wellness|theme|precautions?|prevention|prevent|safe|safety|stay|avoid|should|about)$/;
+const evTipHit=rest=>{const tk=rest.split(" ").filter(w=>w&&!STOP.has(w)&&!/^\d+$/.test(w)&&!GEN.has(w)&&!CAL.has(w)&&!TIPW.test(w));return tk.length>0&&EV.some(e=>e.x&&tk.every(t=>e.n.split(" ").some(w=>tmatch(t,w))))};
 function answer(raw){
   const q=raw.toLowerCase().trim(),qn=norm(q);
   if(!qn)return off();
   const wc=qn.split(" ").length;
-  if(wc<=4&&/^(hi|hii|hello|hey|namaste|good (morning|afternoon|evening))\b/.test(qn))return {h:"Hello! Ask me about the health days, holidays and campaigns in the 2027 calendar."};
-  if(/^(thanks|thank you|thx)\b/.test(qn))return {h:"You’re welcome! Ask me about any month or event in the calendar."};
-  if(/\b(help|what can you do|who are you|how do you work|what do you know)\b/.test(qn))return {h:"I only use the data in this 2027 calendar. Try “Holidays in October”, “What is on 21 June?”, “When is World TB Day?” or “How many WHO days are there?”"};
+  if(wc<=4&&/^(hi|hii|hello|hey|namaste|good (morning|afternoon|evening))\b/.test(qn))return {h:L("b_hello")};
+  if(/^(thanks|thank you|thx)\b/.test(qn))return {h:L("b_thx")};
+  if(/\b(help|what can you do|who are you|how do you work|what do you know)\b/.test(qn))return {h:L("b_help")};
 
   // months
   const months=[];let rest=qn;
@@ -515,15 +757,18 @@ function answer(raw){
   if(/\b(holiday|holidays|govt|government|gazetted)\b/.test(q))cat="govt";
   else if(/\bwho\s+(global\s+)?(days?|events?|observances?)\b|\b(by|from)\s+who\b/.test(q))cat="who";
   else if(/\b(mohfw|aam|hwc)\b/.test(q))cat="mohfw";
+  else if(/\bglobal\s+(days?|events?|observances?)\b/.test(q))cat="gl";
+  else if(/\binternational\s+(days?|events?|observances?)\b/.test(q))cat="in";
+  else if(/\bnational\s+(days?|events?|observances?)\b/.test(q))cat="na";
   else if(/\b(campaigns?|fortnights?|drives?|weeks?)\b/.test(q))cat="week";
   const iTip=/\b(tips?|focus|advice|wellness|theme)\b/.test(q);
   const iNext=/\b(next|upcoming|coming up|soon|nearest)\b/.test(q);
   const iCount=/\b(how many|count|total|number of)\b/.test(q);
   const calWord=/\b(events?|holidays?|days?|observances?|campaigns?|schedule|happening|listed|observed|celebrat\w*|weeks?)\b/.test(q);
 
-  if(iTip){
-    if(!months.length)return {h:"Tell me a month and I’ll share its theme and health tip, for example “Health tip for June”."};
-    return {h:months.slice(0,3).map(i=>`<div class="ln"><b>${MN[i]}</b> · ${esc(MONTHS[i].theme)}<small>${esc(MONTHS[i].action)}</small></div>`).join(""),m:months.length===1?MONTHS[months[0]].id:null};
+  if(iTip&&!evTipHit(rest)){
+    if(!months.length)return {h:L("b_tipm")};
+    return {h:months.slice(0,3).map(i=>`<div class="ln"><b>${MNL[lang][i]}</b> · ${esc(mtheme(MONTHS[i]))}<small>${esc(MONTHS[i].action)}</small></div>`).join(""),m:months.length===1?MONTHS[months[0]].id:null};
   }
 
   // keyword / event-name search
@@ -538,37 +783,37 @@ function answer(raw){
     if(best>0)hits=EV.filter((e,i)=>sc[i]===best);
   }
   if(!(hits.length||months.length||day||cat||iNext||iCount))return off();
-  if(!hits.length&&mt.length)return calWord?{h:"I couldn’t find that in the 2027 calendar. Try a month, a holiday or a health day name."}:off();
+  if(!hits.length&&mt.length)return calWord?{h:L("b_nf")}:off();
 
   let set=hits.length?hits.slice():EV.slice();
   if(months.length)set=set.filter(e=>months.includes(e.m.num-1));
   if(day)set=set.filter(e=>e.d===day);
-  if(cat)set=set.filter(e=>e.c===cat);
+  if(cat)set=set.filter(e=>e.c===cat||(e.x&&(" "+e.x.k+" ").includes(" "+cat+" ")));
   set.sort((a,b)=>(a.m.num*100+(a.d||99))-(b.m.num*100+(b.d||99)));
 
   let pre="";
   if(iNext&&!hits.length){
     const now=new Date(),y=now.getFullYear();
-    if(y>2027)return {h:"The 2027 calendar has ended."};
+    if(y>2027)return {h:L("b_end")};
     let ref=[1,1];
-    if(y<2027)pre="The calendar starts in January 2027, so here are the first events. ";
+    if(y<2027)pre=L("b_start");
     else ref=[now.getMonth()+1,now.getDate()];
     set=set.filter(e=>e.d&&(e.m.num*100+e.d)>=(ref[0]*100+ref[1])).slice(0,4);
   }
-  if(!set.length)return {h:"I couldn’t find any matching entries in the 2027 calendar."};
+  if(!set.length)return {h:L("b_none")};
 
-  const n=set.length,where=months.length?" in "+months.map(i=>MN[i]).join(" and "):"";
+  const n=set.length,where=months.length?L("b_in").replace("{m}",months.map(i=>MNL[lang][i]).join(L("b_and"))):"";
   let head;
-  if(iCount)head=`There ${n===1?"is":"are"} <b>${n}</b> ${cat?LABEL[cat]:"entries"}${where} in the calendar.`;
-  else if(iNext&&!hits.length)head=pre+"Next up:";
-  else if(hits.length&&n===1&&set[0].d)head=`<b>${esc(set[0].t)}</b> is on <b>${set[0].d} ${MN[set[0].m.num-1]} 2027</b> (${wd(set[0])}).<div class="ln"><small>${esc(set[0].s)}</small></div>`;
-  else if(hits.length)head="Here’s what I found:";
-  else if(day)head=`Here’s what is listed on ${day}${months.length?" "+MN[months[0]]:""}:`;
-  else head=`Here’s what’s listed${cat?" ("+LABEL[cat]+")":""}${where}:`;
+  if(iCount)head=L("b_count").replace("{be}",n===1?"is":"are").replace("{n}",n).replace("{what}",cat?LABEL[cat]:L("b_entries")).replace("{where}",()=>where);
+  else if(iNext&&!hits.length)head=pre+L("b_next");
+  else if(hits.length&&n===1&&set[0].d)head=L("b_ison").replace("{t}",()=>esc(TX(set[0].t))).replace("{d}",set[0].d).replace("{m}",MNL[lang][set[0].m.num-1]).replace("{w}",wd(set[0]))+`<div class="ln"><small>${esc(TX(set[0].s))}</small></div>`;
+  else if(hits.length)head=L("b_found");
+  else if(day)head=L("b_day").replace("{day}",day).replace("{mo}",months.length?" "+MNL[lang][months[0]]:"");
+  else head=L("b_listed").replace("{cat}",cat?" ("+LABEL[cat]+")":"").replace("{where}",()=>where);
   const single=hits.length&&n===1&&set[0].d&&!iCount&&!iNext;
   const shown=set.slice(0,14);
-  let h=head+(single?"":shown.map(line).join(""));
-  if(!single&&n>14)h+=`<div class="ln"><small>…and ${n-14} more. Ask by month to see the rest.</small></div>`;
+  let h=head+(single?"":shown.map(line).join(""))+(hits.length&&n===1?detail(set[0]):"");
+  if(!single&&n>14)h+=`<div class="ln"><small>${L("b_more").replace("{n}",n-14)}</small></div>`;
   const ms=[...new Set(set.map(e=>e.m.id))];
   return {h,m:ms.length===1?ms[0]:null};
 }
@@ -576,23 +821,22 @@ function answer(raw){
 const apanel=$("apanel"),alog=$("alog"),afab=$("afab");
 let greeted=false;
 function addMsg(cls,html,text){const d=document.createElement("div");d.className="msg "+cls;if(text)d.textContent=text;else d.innerHTML=html;alog.appendChild(d);alog.scrollTop=alog.scrollHeight;return d}
-function ask(t){
+function ask(t,lbl){
   t=t.trim();if(!t)return;
-  addMsg("me","",t);$("aq").value="";
+  addMsg("me","",lbl||t);$("aq").value="";
   const b=addMsg("bot",'<span class="typing"><i></i><i></i><i></i></span>');
   setTimeout(()=>{
     const r=answer(t);b.innerHTML=r.h;
-    if(r.m){const mo=MONTHS.find(x=>x.id===r.m);const o=document.createElement("button");o.className="open";o.type="button";o.textContent="Open "+MN[mo.num-1]+" in calendar";o.onclick=()=>{go(r.m);if(innerWidth<640)setOpen(false)};b.appendChild(o)}
+    if(r.m){const mo=MONTHS.find(x=>x.id===r.m);const o=document.createElement("button");o.className="open";o.type="button";o.textContent=L("open").replace("{m}",MNL[lang][mo.num-1]);o.onclick=()=>{go(r.m);if(innerWidth<640)setOpen(false)};b.appendChild(o)}
     alog.scrollTop=alog.scrollHeight;
   },380);
 }
 function setOpen(v){
   apanel.hidden=!v;afab.setAttribute("aria-expanded",v);
-  if(v&&!greeted){greeted=true;addMsg("bot","Hello, I am Subhra, how can I help you today?")}
+  if(v&&!greeted){greeted=true;addMsg("bot",L("greet"))}
   if(v&&innerWidth>=640)$("aq").focus();
 }
-$("asug").innerHTML=["Next event","Holidays in October","When is World Heart Day?","Health tip for June","How many WHO days?"].map(s=>`<button type="button">${s}</button>`).join("");
-$("asug").addEventListener("click",e=>{const b=e.target.closest("button");if(b)ask(b.textContent)});
+$("asug").addEventListener("click",e=>{const b=e.target.closest("button");if(b)ask(b.dataset.q,b.textContent)});
 afab.addEventListener("click",()=>setOpen(apanel.hidden));
 $("aclose").addEventListener("click",()=>setOpen(false));
 $("asend").addEventListener("click",()=>ask($("aq").value));
@@ -603,7 +847,32 @@ document.querySelectorAll("[data-icon]").forEach(el=>{el.innerHTML=svgIcon(el.da
 function fromHash(){render((location.hash||"#jan").slice(1).toLowerCase())}
 addEventListener("hashchange",fromHash);fromHash();
 addEventListener("scroll",()=>document.body.classList.toggle("stuck",scrollY>120),{passive:true});
+
+// ===== Language: popup on first visit + switcher =====
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=L(el.dataset.i)});
+  document.title=L("h1")+" · ICMR-NIHR";
+  $("aq").placeholder=L("ph");
+  document.querySelectorAll(".chip").forEach(b=>{b.lastChild.textContent=catL(b.dataset.k)});
+  $("asug").innerHTML=SUGQ.map((q,i)=>`<button type="button" data-q="${q}">${L("sg"+i)}</button>`).join("");
+  $("lcur").textContent={en:"EN",hi:"हिं",or:"ଓଡ଼ି"}[lang];
+  $("lm").querySelectorAll(".lopt").forEach(b=>b.classList.toggle("cur",b.dataset.l===lang));
+  render(cur,false);
+}
+function openLm(){$("lm").hidden=false;document.body.style.overflow="hidden";($("lm").querySelector(".lopt.cur")||$("lm").querySelector(".lopt")).focus()}
+function closeLm(){$("lm").hidden=true;document.body.style.overflow=""}
+function setLang(l){lang=l;chosen=true;try{localStorage.setItem("phc-lang",l)}catch(e){}closeLm();applyLang()}
+$("lic").innerHTML=svgIcon("globe",18);$("lmi").innerHTML=svgIcon("globe",28);
+$("lm").addEventListener("click",e=>{const b=e.target.closest(".lopt");if(b)setLang(b.dataset.l)});
+$("lbtn").addEventListener("click",openLm);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("lm").hidden&&chosen)closeLm()});
+// Native digits: Hindi ०१२३, Odia ୦୧୨୩ (display only; data and logic keep ASCII digits)
+const DG={hi:"०१२३४५६७८९",or:"୦୧୨୩୪୫୬୭୮୯"};
+function ndig(root){if(lang==="en"||!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),a=[];let n;while(n=w.nextNode()){if(/\d/.test(n.nodeValue)&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName))a.push(n)}a.forEach(n=>{n.nodeValue=n.nodeValue.replace(/\d/g,c=>DG[lang][c])})}
+new MutationObserver(ms=>{if(lang==="en")return;ms.forEach(m=>m.addedNodes.forEach(a=>{if(a.nodeType===1)ndig(a);else if(a.nodeType===3&&a.parentNode)ndig(a.parentNode)}))}).observe(document.body,{childList:true,subtree:true});
+applyLang();
+if(!chosen)openLm();
 </script>
 </body>
 </html>
-
